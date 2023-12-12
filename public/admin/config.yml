@@ -1,0 +1,363 @@
+backend:
+  name: git-gateway
+  branch: master # Branch to update (optional; defaults to master)
+media_folder: "public/images/uploads" # Media files will be stored in the repo under static/images/uploads
+public_folder: "/images/uploads" # The src attribute for uploaded media will begin with /images/uploads
+site_url: https://test.schwimmverein-haren.de
+locale: de
+
+collections:
+  - name: "homepage"
+    label: "Homepage"
+    files:
+      - name: "ankuendigungen"
+        label: "Ankündigungen"
+        file: "src/data/homepage-ankuendigungen.json"
+        fields:
+          - label: "Ankündigungen"
+            name: "ankuendigungen"
+            widget: "list"
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - { label: Inhalt, name: body, widget: text }
+              - { label: Link, name: href, widget: string, required: false }
+              - {
+                  label: Externer Link,
+                  name: externalLink,
+                  widget: boolean,
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: "Aktiv",
+                  name: "active",
+                  widget: "boolean",
+                  default: true,
+                }
+      - name: "sidebar"
+        label: "Sidebar"
+        file: "src/data/homepage-sidebar.json"
+        editor:
+          preview: false
+        fields:
+          - label: "Sidebar"
+            name: "sidebar"
+            widget: "list"
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - label: "Bild"
+                name: "image"
+                widget: "image"
+                media_folder: "/public/images/uploads/sidebar"
+                public_folder: "/images/uploads/sidebar"
+                media_library:
+                  config:
+                    multiple: false
+              - { label: Link, name: href, widget: string }
+              - {
+                  label: "Externer Link",
+                  name: "external",
+                  widget: "boolean",
+                  default: true,
+                }
+              - {
+                  label: "Aktiv",
+                  name: "active",
+                  widget: "boolean",
+                  default: true,
+                }
+      - name: "termine"
+        label: "Termine"
+        file: "src/data/homepage-termine.json"
+        media_folder: "/public/images/uploads/termine"
+        public_folder: "/images/uploads/termine"
+        editor:
+          preview: false
+        fields:
+          - label: "Termine"
+            name: "termine"
+            widget: "list"
+            fields:
+              - { label: Titel, name: title, widget: string, required: true }
+              - { label: Bild, name: image, widget: image, required: true }
+              - label: "Datum"
+                name: "date"
+                widget: "object"
+                summary: "{{fields.name}}: {{fields.birthdate}}"
+                required: true
+                fields:
+                  - {
+                      label: "Ganztägig",
+                      name: "allDay",
+                      widget: "boolean",
+                      default: true,
+                    }
+                  - label: "Startzeitpunkt"
+                    name: "start"
+                    widget: "datetime"
+                    default: ""
+                    date_format: "DD.MM.YYYY" # e.g. 24.12.2021
+                    time_format: "HH:mm" # e.g. 21:07
+                    format: "LLL"
+                    picker_utc: false
+                  - label: "Endzeitpunkt"
+                    name: "end"
+                    widget: "datetime"
+                    default: ""
+                    date_format: "DD.MM.YYYY" # e.g. 24.12.2021
+                    time_format: "HH:mm" # e.g. 21:07
+                    format: "LLL"
+                    picker_utc: false
+                    required: false
+              - { label: Ort, name: location, widget: string, required: true }
+              - { label: Link, name: link, widget: string, required: false }
+              - {
+                  label: Externer Link,
+                  name: externalLink,
+                  widget: boolean,
+                  required: false,
+                }
+      - name: "cta"
+        label: "Call-to-Action"
+        file: "src/data/homepage-cta.json"
+        fields:
+          - { label: Titel, name: title, widget: string, required: true }
+          - { label: Text, name: text, widget: text }
+          - {
+              label: Button Text,
+              name: buttonText,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Button Link,
+              name: buttonLink,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: "Button externer Link",
+              name: "buttonLinkExternal",
+              widget: "boolean",
+              default: false,
+              required: true,
+            }
+      - name: "allgemeineInfos"
+        label: "Allgemeine Informationen"
+        file: "src/data/homepage-allgemeineInfos.json"
+        fields:
+          - { label: Inhalt, name: body, widget: markdown, required: true }
+  - name: "ueberuns"
+    label: "Über uns"
+    files:
+      - name: "ansprechpartner"
+        label: "Ansprechpartner"
+        file: "src/data/ueberuns-ansprechpartner.json"
+        media_folder: "/public/images/uploads/ansprechpartner"
+        public_folder: "/images/uploads/ansprechpartner"
+        editor:
+          preview: false
+        fields:
+          - label: "Ansprechpartner"
+            name: "ansprechpartner"
+            widget: "list"
+            fields:
+              - { label: Name, name: name, widget: string, required: true }
+              - { label: Bild, name: image, widget: image, required: true }
+              - {
+                  label: Funktion,
+                  name: function,
+                  widget: string,
+                  required: true,
+                }
+              - { label: E-Mail, name: email, widget: string, required: false }
+              - { label: Telefon, name: phone, widget: string, required: false }
+      - name: "trainerundbetreuer"
+        label: "Trainer & Betreuer"
+        file: "src/data/ueberuns-trainerundbetreuer.json"
+        media_folder: "/public/images/uploads/trainerundbetreuer"
+        public_folder: "/images/uploads/trainerundbetreuer"
+        editor:
+          preview: false
+        fields:
+          - label: "Trainer & Betreuer"
+            name: "trainerundbetreuer"
+            widget: "list"
+            fields:
+              - { label: Name, name: name, widget: string, required: true }
+              - { label: Bild, name: image, widget: image, required: true }
+              - {
+                  label: Funktion,
+                  name: function,
+                  widget: string,
+                  required: true,
+                }
+              - { label: E-Mail, name: email, widget: string, required: false }
+              - { label: Telefon, name: phone, widget: string, required: false }
+      - name: "mitgliedschaft"
+        label: "Mitgliedschaft"
+        file: "src/pages/ueber-uns/mitgliedschaft.md"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: Inhalt, name: body, widget: markdown }
+      - name: "vereinsmeister"
+        label: "Vereinsmeister"
+        file: "src/pages/ueber-uns/vereinsmeister.md"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: Inhalt, name: body, widget: markdown }
+      - name: "protokolle"
+        label: "Protokolle Jahreshauptversammlung"
+        file: "src/data/ueberuns-protokolle.json"
+        media_folder: "/public/downloads/protokolle"
+        public_folder: "/downloads/protokolle"
+        editor:
+          preview: false
+        fields:
+          - label: "Protokolle Jahreshauptversammlung"
+            name: "protokolle"
+            widget: "list"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - label: "Datei"
+                name: "filename"
+                widget: "file"
+              - label: "Dateityp"
+                name: "filetype"
+                widget: "select"
+                options: ["pdf", "excel", "word", "image"]
+      - name: "satzung"
+        label: "Satzung"
+        file: "src/pages/ueber-uns/satzung.md"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: Inhalt, name: body, widget: markdown }
+  - name: "breitensport" # Used in routes, e.g., /admin/collections/blog
+    label: "Breitensport" # Used in the UI
+    media_folder: "/public/images/uploads/breitensport"
+    public_folder: "/images/uploads/breitensport"
+    folder: "src/pages/breitensport" # The path to the folder where the documents are stored
+    create: false # Allow users to create new documents in this collection
+    delete: false
+    slug: "{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
+    fields: # The fields for each document, usually in front matter
+      - {
+          label: "Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "../../layouts/MarkdownLayout.astro",
+        }
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Inhalt", name: "body", widget: "markdown" }
+  - name: "wettkampfsport" # Used in routes, e.g., /admin/collections/blog
+    label: "Wettkampfsport" # Used in the UI
+    media_folder: "/public/images/uploads/wettkampfsport"
+    public_folder: "/images/uploads/wettkampfsport"
+    folder: "src/pages/wettkampfsport" # The path to the folder where the documents are stored
+    create: false # Allow users to create new documents in this collection
+    delete: false
+    slug: "{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
+    fields: # The fields for each document, usually in front matter
+      - {
+          label: "Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "../../layouts/MarkdownLayout.astro",
+        }
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Inhalt", name: "body", widget: "markdown" }
+  - name: "24h-schwimmen" # Used in routes, e.g., /admin/collections/blog
+    label: "24h Schwimmen" # Used in the UI
+    media_folder: "/public/images/uploads/24h-schwimmen"
+    public_folder: "/images/uploads/24h-schwimmen"
+    folder: "src/data/24h-schwimmen" # The path to the folder where the documents are stored
+    create: true # Allow users to create new documents in this collection
+    delete: true
+    slug: "{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
+    fields: # The fields for each document, usually in front matter
+      - { label: "Titel", name: "title", widget: "string" }
+      - {
+          label: "Titel verstecken",
+          name: "hideTitle",
+          widget: "boolean",
+          default: false,
+          required: false,
+        }
+      - {
+          label: "Entwurf",
+          name: "draft",
+          widget: "boolean",
+          default: false,
+          required: false,
+        }
+      - { label: "Inhalt", name: "body", widget: "markdown" }
+  - name: "footer"
+    label: "Footer"
+    files:
+      - name: "impressum"
+        label: "Impressum"
+        file: "src/pages/impressum.md"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: Inhalt, name: body, widget: markdown }
+      - name: "datenschutzerklaerung"
+        label: "Datenschutzerklärung"
+        file: "src/pages/datenschutzerklärung.md"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: Inhalt, name: body, widget: markdown }
+      - name: "faqs"
+        label: "Faqs"
+        file: "src/data/footer-faqs.json"
+        editor:
+          preview: false
+        fields:
+          - label: "Faqs"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - { label: Text, name: text, widget: markdown }
+      - name: "spenden"
+        label: "Spenden"
+        file: "src/pages/spenden.md"
+        fields:
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: Inhalt, name: body, widget: markdown }
+      - name: "downloads"
+        label: "Downloads"
+        file: "src/data/footer-downloads.json"
+        media_folder: "/public/downloads"
+        public_folder: "/downloads"
+        editor:
+          preview: false
+        fields:
+          - label: "Downloads"
+            name: "downloads"
+            widget: "list"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - label: "Datei"
+                name: "filename"
+                widget: "file"
+              - label: "Dateityp"
+                name: "filetype"
+                widget: "select"
+                options: ["pdf", "excel", "word", "image"]
+  - name: "spezial" # Used in routes, e.g., /admin/collections/blog
+    label: "Spezial" # Used in the UI
+    media_folder: "/public/images/uploads/spezial"
+    public_folder: "/images/uploads/spezial"
+    folder: "src/pages/spezial" # The path to the folder where the documents are stored
+    create: true # Allow users to create new documents in this collection
+    delete: true
+    slug: "{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md
+    fields: # The fields for each document, usually in front matter
+      - {
+          label: "Layout",
+          name: "layout",
+          widget: "hidden",
+          default: "../../layouts/MarkdownLayout.astro",
+        }
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Inhalt", name: "body", widget: "markdown" }

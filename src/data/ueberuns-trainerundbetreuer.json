@@ -1,0 +1,51 @@
+{
+  "trainerundbetreuer": [
+    {
+      "name": "Alicia Cordes",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainerin"
+    },
+    {
+      "name": "Anna Held",
+      "function": "Trainerin",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg"
+    },
+    {
+      "name": "Heike Janning",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainerin",
+      "email": ""
+    },
+    {
+      "name": "Jens Hoppe",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainer"
+    },
+    {
+      "name": "Johanna Drees",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainerin"
+    },
+    {
+      "name": "Lennard Drees",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainer Landtraining"
+    },
+    {
+      "name": "Melanie Fehrmann",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainerin"
+    },
+    {
+      "name": "Sabrina Ellhof",
+      "function": "Trainerin Aquafitness",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "phone": ""
+    },
+    {
+      "name": "Sebastian Eiken",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainer"
+    }
+  ]
+}

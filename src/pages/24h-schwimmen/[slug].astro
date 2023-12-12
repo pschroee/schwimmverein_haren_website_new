@@ -1,0 +1,41 @@
+---
+import Heading1 from "../../components/Base/heading1.astro"
+import Layout from "../../layouts/Layout.astro"
+
+export async function getStaticPaths() {
+  const GithubSlugger = (await import("github-slugger")).default
+  const slugger = new GithubSlugger()
+  const items: any = await Astro.glob("../../data/24h-schwimmen/*.md")
+
+  return items
+    .filter((item: any) => !item.frontmatter.draft)
+    .map((post: any) => {
+      const slug = slugger.slug(post.frontmatter.title)
+      return {
+        params: {
+          slug: slug,
+        },
+        props: {
+          post: post,
+        },
+      }
+    })
+}
+
+const { compiledContent } = (Astro.props as any).post
+const title = (Astro.props as any).post.frontmatter.title
+const breadcrumbs = [
+  { title: "24h Schwimmen", href: "/24h-schwimmen/" },
+  { title },
+]
+---
+
+<Layout title="24h Schwimmen" breadcrumb={breadcrumbs}>
+  <article class="max-w-screen-lg mx-auto format">
+    <Heading1
+      class={(Astro.props as any).post.frontmatter.hideTitle ? "hidden" : ""}
+    />
+    {title}
+  </article>
+  <Fragment set:html={compiledContent()} />
+</Layout>

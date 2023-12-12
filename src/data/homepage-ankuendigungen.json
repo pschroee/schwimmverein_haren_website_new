@@ -1,0 +1,52 @@
+{
+  "ankuendigungen": [
+    {
+      "externalLink": false,
+      "active": true,
+      "title": "Masters-Schwimmen für Erwachsene",
+      "href": "/spezial/masters-schwimmen-für-erwachsene/",
+      "body": "Start ab Fr. dem 01.12.2023. Perfekt für (Wieder-)Einsteiger! Klicke hier für mehr Informationen!"
+    },
+    {
+      "externalLink": false,
+      "active": false,
+      "title": "Schwimmabzeichentag!",
+      "body": "Am 21.05.23 von 12 bis 17 Uhr im Hallenbad Haren. Für weitere Informationen klicke bitte auf diese Ankündigung.",
+      "href": "/spezial/schwimmabzeichentag-21-05-23/"
+    },
+    {
+      "externalLink": false,
+      "active": true,
+      "href": "/spezial/freie-plätze-beim-aquafitness",
+      "title": "Freie Plätze beim Aquafitness!",
+      "body": "Jeden Dienstag von 20:00 Uhr bis 20:45 Uhr "
+    },
+    {
+      "externalLink": false,
+      "active": false,
+      "title": "Jahreshauptversammlung",
+      "body": "Am 24. Februar 2023 findet um 19 Uhr unsere diesjährige Jahreshauptversammlung im Cafe des Hallenbad Haren statt.\nFür weitere Infos bitte einfach diesen Beitrag  anwählen.",
+      "href": "https://www.schwimmverein-haren.de/downloads/einladung_jhv_2023.pdf"
+    },
+    {
+      "active": false,
+      "title": "Whatsapp Infos",
+      "body": "Wenn ihr aktuelle Infos zu den Wettkampfmannschaften haben wollt, dann geht einfach in die SV Haren Info Gruppe.",
+      "href": "http://sv-haren.info/",
+      "externalLink": true
+    },
+    {
+      "active": false,
+      "title": "Vereinsmeisterschaft",
+      "body": "Die Vereinsmeisterschaft findet am 5. März 2023 ab 13 Uhr im Hallenbad Haren statt. Für weitere Infos bitte einfach diesen Beitrag anwählen.",
+      "href": "https://www.schwimmverein-haren.de/downloads/einladung-vereinsmeisterschaft-2023.pdf"
+    },
+    {
+      "active": true,
+      "title": "Übungsleiter:in gesucht!",
+      "href": "/spezial/übungsleiter-in-gesucht/",
+      "externalLink": false,
+      "body": "Wir suchen neue Übungsleiter. Für mehr Informationen auf diesem Beitrag klicken."
+    }
+  ]
+}

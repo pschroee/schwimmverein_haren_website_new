@@ -1,0 +1,231 @@
+{
+  "termine": [
+    {
+      "date": {
+        "allDay": true,
+        "start": "January 7, 2023 5:00 PM",
+        "end": ""
+      },
+      "title": "31. Internationales Neujahrsschwimmen TV Meppen",
+      "location": "Hallenbad Meppen",
+      "link": "https://www.kreisschwimmverband-emsland.de/emsland_5611/2023/23tvmeau.pdf",
+      "externalLink": true,
+      "image": "/images/uploads/termine/tvmeppen.png"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "January 14, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Bezirksmeisterschaft lange Strecke",
+      "image": "/images/uploads/termine/bezirksschwimmverband-weser-ems.png",
+      "location": "Hallenbad Haren",
+      "link": "https://www.bsv-weser-ems.de/schwimmen/wettkampf/einsatzbericht/401.html",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "February 5, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Nachwuchsschwimmfest Dalum",
+      "image": "/images/uploads/termine/wasserfreunde-dalum.png",
+      "location": "Hallenbad Dalum",
+      "link": "https://www.kreisschwimmverband-emsland.de/emsland_5611/2023/23daluau.pdf",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "February 11, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "DMS-Bezirksliga 2023",
+      "image": "/images/uploads/termine/bezirksschwimmverband-weser-ems.png",
+      "location": "Hallenbad am Gymnasium Lohne",
+      "link": "https://www.bsv-weser-ems.de/schwimmen/wettkampf/einsatzbericht/402.html",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "February 18, 2023 12:00 AM",
+        "end": "February 19, 2023 12:00 AM"
+      },
+      "title": "Landesmeisterschaften & Norddeutsche Meisterschaften lange Strecke",
+      "image": "/images/uploads/termine/landesschwimmverband-niedersachsen.png",
+      "location": "Braunschweig - Sportbad Heidberg",
+      "link": "https://www.lsn-info.de/leistungssport/schwimmen/termine/details/lsn-landesmeisterschaften-lange-strecke-2023-3819/",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "February 24, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Jahreshauptversammlung 2023",
+      "image": "/images/uploads/termine/svharen.png",
+      "link": "https://www.schwimmverein-haren.de/downloads/einladung_jhv_2023.pdf",
+      "location": "Cafe des Hallenbad Haren",
+      "externalLink": false
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "February 25, 2023 12:00 AM",
+        "end": "February 26, 2023 12:00 AM"
+      },
+      "title": "17. Schwimm-Meeting Nettebad",
+      "location": "Nettebad Osnabrück",
+      "link": "https://www.burg-gretesch.de/klub/tsg-07-burg-gretesch-e-v/hold/schwimmen--3/sider/schwimm-meeting-nettebad--3",
+      "externalLink": true,
+      "image": "/images/uploads/termine/burg-gretisch.png"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "February 25, 2023 12:00 AM",
+        "end": "February 26, 2023 12:00 AM"
+      },
+      "title": "Kreismeisterschaften kurze Strecken",
+      "image": "/images/uploads/termine/kreisschwimmverband-emsland.png",
+      "location": "Hallenbad Meppen",
+      "link": "https://www.kreisschwimmverband-emsland.de/emsland_5611/2023/23kurzau.pdf",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "March 5, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Vereinsmeisterschaft 2023",
+      "location": "Hallenbad Haren",
+      "image": "/images/uploads/termine/svharen.png",
+      "link": "https://www.schwimmverein-haren.de/downloads/einladung-vereinsmeisterschaft-2023.pdf"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "March 11, 2023 12:00 AM",
+        "end": "March 12, 2023 12:00 AM"
+      },
+      "title": "Bezirksmeisterschaften -50 m Bahn- 2023",
+      "image": "/images/uploads/termine/bezirksschwimmverband-weser-ems.png",
+      "location": "Sport- und Freizeitbad Nettebad",
+      "link": "https://www.bsv-weser-ems.de/schwimmen/wettkampf/einsatzbericht/403.html",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "March 18, 2023 12:00 AM",
+        "end": "March 19, 2023 12:00 AM"
+      },
+      "title": "Bezirksmehrkampf 2023",
+      "image": "/images/uploads/termine/bezirksschwimmverband-weser-ems.png",
+      "location": "Westerstede",
+      "link": "https://www.bsv-weser-ems.de/schwimmen/wettkampf/einsatzbericht/404.html",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "April 15, 2023 12:00 AM",
+        "end": "April 16, 2023 12:00 AM"
+      },
+      "title": "LSN Landesmeisterschaften offen 2023",
+      "image": "/images/uploads/termine/landesschwimmverband-niedersachsen.png",
+      "location": "Hannover- Stadionbad",
+      "link": "https://www.lsn-info.de/leistungssport/schwimmen/termine/details/lsn-landesmeisterschaften-offen-2023-3820/",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "April 22, 2023 12:00 AM",
+        "end": "April 23, 2023 12:00 AM"
+      },
+      "title": " LSN Landes-Jahrgangsmeisterschaften 2023",
+      "image": "/images/uploads/termine/landesschwimmverband-niedersachsen.png",
+      "location": "Hannover- Stadionbad",
+      "link": "https://www.lsn-info.de/leistungssport/schwimmen/termine/details/lsn-landes-jahrgangsmeisterschaften-2023-3821/",
+      "externalLink": true
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "June 10, 2023 12:00 AM",
+        "end": "June 11, 2023 12:00 AM"
+      },
+      "title": "Sommerschwimmfest Haselünne",
+      "image": "/images/uploads/termine/haselünner-sportverein.png",
+      "location": "Freibad Haselünne"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "August 26, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Schwimmfest SV Concordia Emsbüren",
+      "image": "/images/uploads/termine/sv-concorida-emsbüren.png",
+      "location": "Hallenbad Emsbüren"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "September 9, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Kreismeisterschaften Sprint",
+      "location": "Hallenbad Twist",
+      "image": "/images/uploads/termine/kreisschwimmverband-emsland.png"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "November 25, 2023 12:00 AM",
+        "end": ""
+      },
+      "title": "Kreismehrkampf",
+      "image": "/images/uploads/termine/kreisschwimmverband-emsland.png",
+      "location": "Hallenbad Haselünne"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "December 9, 2023 12:00 AM",
+        "end": "December 10, 2023 12:00 AM"
+      },
+      "title": "Kreismeisterschaften lange Strecke und 34. Emsländische Spatzenschwimmen",
+      "image": "/images/uploads/termine/kreisschwimmverband-emsland.png",
+      "location": "Hallenbad Haren",
+      "externalLink": false
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "September 23, 2023 12:00 AM",
+        "end": "September 24, 2023 12:00 AM"
+      },
+      "title": "Bezirksentscheid DMSJ",
+      "image": "/images/uploads/termine/bezirksschwimmverband-weser-ems.png",
+      "location": "-unbekannt-"
+    },
+    {
+      "date": {
+        "allDay": true,
+        "start": "October 7, 2023 12:00 AM",
+        "end": "October 8, 2023 12:00 AM"
+      },
+      "title": "Bezirkskurzbahnmeisterschaften",
+      "image": "/images/uploads/termine/bezirksschwimmverband-weser-ems.png",
+      "location": "-unbekannt-",
+      "externalLink": false
+    }
+  ]
+}
