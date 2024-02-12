@@ -2,4 +2,4 @@
 layout: ../../layouts/MarkdownLayout.astro
 title: Jahreshauptversammlung
 ---
-Jahreshauptversammlung
+![](/images/uploads/spezial/einladung-jhv-2024.jpg)
