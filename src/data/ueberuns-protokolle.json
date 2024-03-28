@@ -1,6 +1,11 @@
 {
   "protokolle": [
     {
+      "label": "Protokoll 2024",
+      "filename": "/downloads/protokolle/protokol_der_jahreshauptversammlung_des_sv_haren_2024.pdf",
+      "filetype": "pdf"
+    },
+    {
       "label": "Protokoll 2023",
       "filename": "/downloads/protokolle/protokoll-2023.pdf",
       "filetype": "pdf"
