@@ -19,7 +19,7 @@
       "active": false,
       "image": "/images/uploads/sidebar/schwimmgut_logo.png",
       "href": "https://www.schwimm-gut.de/",
-      "external": true
+      "external": false
     }
   ]
 }
