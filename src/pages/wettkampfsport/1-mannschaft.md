@@ -6,7 +6,7 @@ breadcrumb:
     href: /wettkampfsport/
   - title: 1. Mannschaft
 ---
-Die erste Mannschaft im Schwimmverein Haren ist klar leistungsorientiert und trainiert 5x pro Woche für die Teilnahme an Wettkämpfen. 
+Die erste Mannschaft im Schwimmverein Haren ist klar leistungsorientiert und trainiert 5x pro Woche für die Teilnahme an Wettkämpfen.  
 
 ![3 Schwimmer auf einer Bahn mit Leinen abgetrennt](/images/uploads/wettkampfsport/1.mannschaft-2_400x361.jpg)
 
