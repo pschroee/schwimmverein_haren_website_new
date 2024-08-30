@@ -1,11 +1,6 @@
 {
   "trainerundbetreuer": [
     {
-      "name": "Alicia Cordes",
-      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
-      "function": "Trainerin"
-    },
-    {
       "name": "Anna Held",
       "function": "Trainerin",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg"
@@ -17,12 +12,12 @@
       "email": ""
     },
     {
-      "name": "Jens Hoppe",
+      "name": "Johanna Drees",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
-      "function": "Trainer"
+      "function": "Trainerin"
     },
     {
-      "name": "Johanna Drees",
+      "name": "Katrin Sibum",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
       "function": "Trainerin"
     },
@@ -32,11 +27,6 @@
       "function": "Trainer Landtraining"
     },
     {
-      "name": "Melanie Fehrmann",
-      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
-      "function": "Trainerin"
-    },
-    {
       "name": "Sabrina Ellhof",
       "function": "Trainerin Aquafitness",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
@@ -44,6 +34,11 @@
     },
     {
       "name": "Sebastian Eiken",
+      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
+      "function": "Trainer"
+    },
+    {
+      "name": "Thomas Sibum",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
       "function": "Trainer"
     }
