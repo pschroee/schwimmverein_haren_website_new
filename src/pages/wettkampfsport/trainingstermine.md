@@ -23,6 +23,8 @@ breadcrumb:
 * **3. Mannschaft**<br>
   18:00 - 19:00 Uhr<br>
   Ansprechpartner / Trainer:  Heike Janning, Johanna Sibum, Jette Schmid<br> 
+* **Masters Gruppe**<br>
+  Ansprechpartner / Trainer:  Thomas Sibum<br> 
 
 ## Mittwoch:
 
@@ -47,6 +49,8 @@ breadcrumb:
 * **2. Mannschaft**<br>
   18:00 - 19:30 Uhr<br>
   Ansprechpartner / Trainer: Melanie Fehrmann<br>
+* **Masters Gruppe**<br>
+  Ansprechpartner / Trainer:  Thomas Sibum<br> 
 
 ## Samstag:
 
