@@ -13,7 +13,7 @@ breadcrumb:
 
 ## Männer
 - 2024: Samuel Sibum
-- 2023: Fynn Hopster
+- 2023: Fynn Hopster <br> Marius Hollen
 - 2022: entfallen
 - 2021: entfallen
 - 2020: entfallen
@@ -52,8 +52,8 @@ breadcrumb:
 <div>
 
 ## Frauen
-- 2024: 
-- 2023: 
+- 2024: Wilma Mäsker
+- 2023: Mette Jüngerhans <br>  Masters: Sofia Mört
 - 2022: entfallen
 - 2021: entfallen
 - 2020: entfallen
