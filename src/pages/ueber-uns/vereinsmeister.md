@@ -52,7 +52,6 @@ breadcrumb:
 <div>
 
 ## Frauen
-
 -﻿ 2024:
 -﻿ 2023:
 - 2022: entfallen
