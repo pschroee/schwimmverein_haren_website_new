@@ -48,7 +48,7 @@ breadcrumb:
   Ansprechpartner / Trainer: Heike Janning<br>
 * **2. Mannschaft**<br>
   18:00 - 19:30 Uhr<br>
-  Ansprechpartner / Trainer: Melanie Fehrmann<br>
+  Ansprechpartner / Trainer: <br>
 * **Masters Gruppe**<br>
   Ansprechpartner / Trainer:  Thomas Sibum<br> 
 
