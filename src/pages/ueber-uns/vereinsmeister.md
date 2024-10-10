@@ -52,8 +52,8 @@ breadcrumb:
 <div>
 
 ## Frauen
-- 2024: Samuel Sibum
-- 2023: Fynn Hopster
+- 2024: 
+- 2023: 
 - 2022: entfallen
 - 2021: entfallen
 - 2020: entfallen
