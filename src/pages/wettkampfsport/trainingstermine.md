@@ -19,7 +19,7 @@ breadcrumb:
   Ansprechpartner / Trainer: Sebastian Eiken<br>
 * **2. Mannschaft**<br>
   18:00 - 19:30 Uhr<br>
-  Ansprechpartner / Trainer:  Alicia Cordes<br>
+  Ansprechpartner / Trainer:  <br>
 * **3. Mannschaft**<br>
   18:00 - 19:00 Uhr<br>
   Ansprechpartner / Trainer:  Heike Janning, Johanna Sibum, Jette Schmid<br> 
@@ -34,10 +34,10 @@ breadcrumb:
 
 * **1. & 2. Mannschaft**<br>
   17:30 - 18:30 Uhr<br>
-  Ansprechpartner / Trainer: Melanie Fehrmann<br>
+  Ansprechpartner / Trainer: <br>
 * **Landtraining Turnhalle**<br>
   19:00 - 20:00 Uhr<br>
-  Ansprechpartner / Trainer: Lennard Drees<br>
+  Ansprechpartner / Trainer: <br>
 
 ## Freitag:
 
@@ -58,5 +58,5 @@ breadcrumb:
 
 bei Rückfragen:<br>
 
-* Marita Drees 05932/ 1064<br>
+* Silke Schmid-Stoffels 0172/4055735<br>
 * Andreas Hopster 04963/914384<br>
