@@ -1,23 +1,22 @@
 ---
 title: Mitgliedschaft
-layout: ../../layouts/MarkdownLayout.astro
+layout: ../../../layouts/MarkdownLayout.astro
 breadcrumb:
   - title: Über uns
     href: /ueber-uns/
   - title: Mitgliedschaft
 ---
+
 ## Mitglied werden
 
-Werden Sie Mitglied im Schwimmverein Haren e.V. und seien Sie willkommen in  einem der größten Schwimmvereine des Emslandes. Sie müssen dazu nur das Anmeldeformular ausfüllen und beim Trainer oder Vorstand abgeben. Sie können das [Anmeldeformular](/downloads/anmeldeformular6.0.pdf) auch per Post an 
-
-
+Werden Sie Mitglied im Schwimmverein Haren e.V. und seien Sie willkommen in einem der größten Schwimmvereine des Emslandes. Sie müssen dazu nur die [Online Anmeldung](/ueber-uns/mitgliedschaft/online-anmeldung) oder das [Anmeldeformular](/downloads/anmeldeformular6.0.pdf) ausfüllen. Das Anmeldeformular können Sie beim Trainer oder Vorstand abgeben oder auch per Post an
 
 SV Haren e. V.<br>
 z. H. Friedhelm Schröer<br>
 Pfarrer-Niemann-Str. 5<br>
 49733 Haren<br>
 
-schicken. 
+schicken.
 
 Bitte bedenken Sie, dass es in den verschiedenen Gruppen Wartelisten gibt !
 
