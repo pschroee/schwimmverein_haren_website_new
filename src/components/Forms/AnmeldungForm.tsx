@@ -1,62 +1,24 @@
 import React, { useRef, useState, useEffect } from "react"
 import SignatureCanvas from "react-signature-canvas"
-import useWindowSize from "../../hooks/useWindowSize"
+import SignaturePad from "react-signature-pad-wrapper"
 
 type Props = {}
 
 function AnmeldungForm({}: Props): React.JSX.Element {
-  const MAX_SIGNATURE_WIDTH = 600
-
-  const [width, height] = useWindowSize()
-
-  const signatureContainerRef = useRef<HTMLDivElement>(null)
-  const [signatureWidth, setSignatureWidth] = useState(MAX_SIGNATURE_WIDTH)
-  const [signatureSepaWidth, setSignatureSepaWidth] = useState(
-    MAX_SIGNATURE_WIDTH
-  )
-
-  const sigCanvas = useRef<SignatureCanvas>(null)
-  const sigCanvasSepa = useRef<SignatureCanvas>(null)
-
-  function getSignatureImageUrl() {
-    if (sigCanvas.current) {
-      return sigCanvas.current.getTrimmedCanvas().toDataURL("image/png")
-    }
-    return ""
-  }
-
-  function getSignatureSepaImageUrl() {
-    if (sigCanvasSepa.current) {
-      return sigCanvasSepa.current.getTrimmedCanvas().toDataURL("image/png")
-    }
-    return ""
-  }
+  const signatureRef = useRef<SignaturePad>(null)
+  const signatureSepaRef = useRef<SignaturePad>(null)
 
   function resetSignature() {
-    if (sigCanvas.current) {
-      sigCanvas.current.clear()
+    if (signatureRef.current) {
+      signatureRef.current.clear()
     }
   }
 
   function resetSignatureSepa() {
-    if (sigCanvasSepa.current) {
-      sigCanvasSepa.current.clear()
+    if (signatureSepaRef.current) {
+      signatureSepaRef.current.clear()
     }
   }
-
-  useEffect(() => {
-    if (signatureContainerRef.current) {
-      let width = signatureContainerRef.current.offsetWidth
-      width -= 2
-      if (width < MAX_SIGNATURE_WIDTH) {
-        setSignatureWidth(width)
-        setSignatureSepaWidth(width)
-      } else {
-        setSignatureWidth(MAX_SIGNATURE_WIDTH)
-        setSignatureSepaWidth(MAX_SIGNATURE_WIDTH)
-      }
-    }
-  }, [signatureContainerRef.current, width])
 
   return (
     <form>
@@ -241,10 +203,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         </div>
       </div>
 
-      <div
-        className="grid gap-6 mb-6 md:grid-cols-12 pt-4"
-        ref={signatureContainerRef}
-      >
+      <div className="grid gap-6 mb-6 md:grid-cols-12 pt-4">
         <p className="md:col-span-12">
           Hiermit beantrage ich die Mitgliedschaft im Schwimmverein Haren e. V.
           und erkläre, dass ich die{" "}
@@ -263,17 +222,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           14 DSGVO habe ich gelesen und zur Kenntnis genommen.
         </p>
         <div className="md:col-span-12 flex flex-col items-center">
-          <SignatureCanvas
-            penColor="black"
-            ref={sigCanvas}
-            clearOnResize={false}
-            canvasProps={{
-              width: signatureWidth,
-              height: 200,
-              className: "sigCanvas m-auto",
-              style: { border: "1px solid black" },
-            }}
-          />
+          <div className="w-full border border-black max-w-2xl">
+            <SignaturePad
+              ref={signatureRef}
+              height={200}
+              redrawOnResize={true}
+            />
+          </div>
           <span className="md:col-span-12">
             Unterschrift (bei Minderjährigen ges. Vertreter)
           </span>
@@ -358,16 +313,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           vereinbarten Bedingungen.
         </div>
         <div className="md:col-span-12 flex flex-col items-center">
-          <SignatureCanvas
-            penColor="black"
-            ref={sigCanvasSepa}
-            canvasProps={{
-              width: signatureSepaWidth,
-              height: 200,
-              className: "sigCanvas m-auto",
-              style: { border: "1px solid black" },
-            }}
-          />
+          <div className="w-full border border-black max-w-2xl">
+            <SignaturePad
+              ref={signatureSepaRef}
+              height={200}
+              redrawOnResize={true}
+            />
+          </div>
           <span className="md:col-span-12">
             Unterschrift (bei Minderjährigen ges. Vertreter)
           </span>
