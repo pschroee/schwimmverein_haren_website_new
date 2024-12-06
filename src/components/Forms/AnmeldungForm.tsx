@@ -32,6 +32,18 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     return ""
   }
 
+  function resetSignature() {
+    if (sigCanvas.current) {
+      sigCanvas.current.clear()
+    }
+  }
+
+  function resetSignatureSepa() {
+    if (sigCanvasSepa.current) {
+      sigCanvasSepa.current.clear()
+    }
+  }
+
   useEffect(() => {
     if (signatureContainerRef.current) {
       let width = signatureContainerRef.current.offsetWidth
@@ -265,6 +277,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           <span className="md:col-span-12">
             Unterschrift (bei Minderjährigen ges. Vertreter)
           </span>
+          <button
+            type="button"
+            onClick={resetSignature}
+            className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
+          >
+            Unterschrift zurücksetzen
+          </button>
         </div>
       </div>
       <h2 className="text-lg font-bold mb-2 mt-10">
@@ -352,7 +371,40 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           <span className="md:col-span-12">
             Unterschrift (bei Minderjährigen ges. Vertreter)
           </span>
+          <button
+            type="button"
+            onClick={resetSignatureSepa}
+            className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
+          >
+            Unterschrift zurücksetzen
+          </button>
         </div>
+      </div>
+      <div className="flex items-start mb-6">
+        <div className="flex items-center h-5">
+          <input
+            id="remember"
+            type="checkbox"
+            value=""
+            className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300"
+            required
+          />
+        </div>
+        <label
+          htmlFor="remember"
+          className="ml-2 text-sm font-medium text-gray-900"
+        >
+          Ich habe die{" "}
+          <a
+            href="/datenschutzerklärung/"
+            target="_blank"
+            className="text-blue-600 hover:underline"
+          >
+            Datenschutzerklärung
+          </a>{" "}
+          des Schwimmvereins Haren e.V. gelesen und stimme der
+          Weiterverarbeitung meiner Daten für die Anmeldung zu.
+        </label>
       </div>
       <button
         type="submit"
