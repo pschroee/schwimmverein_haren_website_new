@@ -57,7 +57,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           </label>
           <label
             htmlFor="first_name"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Vorname
           </label>
@@ -65,7 +65,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="text"
             id="first_name"
             name="first_name"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Max"
             required
           />
@@ -73,7 +73,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="last_name"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Nachname
           </label>
@@ -81,7 +81,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="text"
             id="last_name"
             name="last_name"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Mustermann"
             required
           />
@@ -89,14 +89,14 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="gender"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Geschlecht
           </label>
           <select
             id="gender"
             name="gender"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             required
             defaultValue={""}
           >
@@ -111,7 +111,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="birthday"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Geburtstag
           </label>
@@ -119,7 +119,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="date"
             name="birthday"
             id="birthday"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             required
           />
         </div>
@@ -129,7 +129,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-12">
           <label
             htmlFor="street"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Straße und Hausnummer
           </label>
@@ -137,7 +137,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="text"
             id="street"
             name="street"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Musterstraße 1"
             required
           />
@@ -145,7 +145,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="zip"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             PLZ
           </label>
@@ -154,7 +154,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             name="zip"
             pattern="^[1-9]\d{4}$"
             id="zip"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="49733"
             required
           />
@@ -162,7 +162,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="city"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Ort
           </label>
@@ -170,7 +170,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="text"
             name="city"
             id="city"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Haren"
             required
           />
@@ -181,17 +181,16 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="telephone"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Telefon
           </label>
-          {/* TODO Pattern für Telfonnummer fixen: (\(?([\d \-\)\–\+\/\(]+)\)?([ .\-–\/]?)([\d]+)) */}
           <input
             type="tel"
             name="telephone"
             id="telephone"
-            pattern="(\(?([\d \-)–+/(]+)\)?([ .\-–/]?)([\d]+))"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            pattern="[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="05932 1234"
             required
           />
@@ -199,17 +198,16 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-6">
           <label
             htmlFor="mobile"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Mobil
           </label>
-          {/* TODO Pattern für Telfonnummer fixen: (\(?([\d \-\)\–\+\/\(]+)\)?([ .\-–\/]?)([\d]+)) */}
           <input
             type="tel"
             name="mobile"
             id="mobile"
-            pattern="(\(?([\d \-)–+/(]+)\)?([ .\-–/]?)([\d]+))"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            pattern="[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="0157 1234"
             required
           />
@@ -217,14 +215,14 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-12">
           <label
             htmlFor="email"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             E-Mail-Adresse
           </label>
           <input
             type="email"
             id="email"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="max.mustermann@googlemail.com"
             required
           />
@@ -276,7 +274,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-8">
           <label
             htmlFor="IBAN"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             IBAN
           </label>
@@ -284,7 +282,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="text"
             id="IBAN"
             name="IBAN"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="DE02120300000000202051"
             required
           />
@@ -292,7 +290,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-4">
           <label
             htmlFor="bic"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             BIC
           </label>
@@ -301,7 +299,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             name="bic"
             pattern="[A-Z]{6,6}[A-Z2-9][A-NP-Z0-9]([A-Z0-9]{3,3}){0,1}"
             id="bic"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="GENODEF1LTH"
             required
           />
@@ -309,7 +307,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <div className="md:col-span-12">
           <label
             htmlFor="account_owner"
-            className="block mb-2 text-md font-medium text-gray-900 dark:text-white"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
           >
             Kontoinhaber
           </label>
@@ -317,7 +315,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             type="text"
             name="account_owner"
             id="account_owner"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Max Mustermann"
             required
           />
