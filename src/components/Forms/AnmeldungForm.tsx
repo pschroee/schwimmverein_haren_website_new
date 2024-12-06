@@ -1,5 +1,4 @@
 import React, { useRef, useState, useEffect } from "react"
-import SignatureCanvas from "react-signature-canvas"
 import SignaturePad from "react-signature-pad-wrapper"
 
 type Props = {}
