@@ -6,7 +6,7 @@ import { useFieldArray, useForm, type FieldValues, type SubmitHandler } from "re
 import iban from "iban"
 import ReactInputMask from "react-input-mask"
 
-const dontStartOrEndWhitespaceRegex = /^[^\s].+[^\s]$/
+const dontStartOrEndWhitespaceRegex = /^(?! ).*(?<! )$/
 const dontStartOrEndWhitespaceRegexMessage = "Das erste und das letzte Zeichen dürfen keine Leerzeichen sein"
 const telephoneRegex = /^[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*$/
 const zipRegex = /^\d{5}$/
