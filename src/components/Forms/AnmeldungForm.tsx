@@ -6,25 +6,32 @@ import { useFieldArray, useForm, type FieldValues, type SubmitHandler } from "re
 import iban from "iban"
 import ReactInputMask from "react-input-mask"
 
+const dontStartOrEndWhitespaceRegex = /^[^\s].+[^\s]$/
+const dontStartOrEndWhitespaceRegexMessage = "Das erste und das letzte Zeichen dürfen keine Leerzeichen sein"
+const telephoneRegex = /^[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*$/
+const zipRegex = /^\d{5}$/
+const bicRegex = /^([A-Z]{6}[A-Z2-9][A-NP-Z1-9])(X{3}|[A-WY-Z0-9][A-Z0-9]{2})?$/
+const minOneCharacterMessage = "Bitte gib mindestens ein Zeichen ein"
+
 const schema = z.object({
   bot_field: z.string().refine(data => !data, {message: "Dieses Feld muss leer sein"}),
-  first_name: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
-  last_name: z.string().min(1,{message: "Bitte gib mindestens ein Zeichen ein"}),
+  first_name: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
+  last_name: z.string().min(1,{message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
   birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }),
-  street: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
-  zip: z.string().regex(/^[1-9]\d{4}$/, {message: "Bitte gib eine gültige PLZ ein"}),
-  city: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
-  telephone: z.string().min(3, {message: "Bitte gib mindestens 3 Zeichen ein"}).regex(/^[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*$/, {message: "Bitte gib ein gültige Telefonnummer an"}),
-  mobile: z.string().min(3, {message: "Bitte gib mindestens 3 Zeichen ein"}).regex(/^[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*$/, {message: "Bitte gib eine gültige Telefonnummer an"}),
+  street: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
+  zip: z.string().regex(zipRegex, {message: "Bitte gib eine gültige PLZ ein"}),
+  city: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
+  telephone: z.string().regex(telephoneRegex, {message: "Bitte gib ein gültige Telefonnummer an"}).optional(),
+  mobile: z.string().regex(telephoneRegex, {message: "Bitte gib eine gültige Telefonnummer an"}).optional(),
   email: z.string().email({message: "Bitte gib eine gültige E-Mail-Adresse ein"}),
   iban: z.string().transform(value => value.replaceAll(" ", "")).refine(data => iban.isValid(data), {message: "Bitte gib ein gültige IBAN ein"}),
-  bic: z.string().regex(/^([A-Z]{6}[A-Z2-9][A-NP-Z1-9])(X{3}|[A-WY-Z0-9][A-Z0-9]{2})?$/, {message: "Bitte gib eine gültige BIC ein"}),
-  account_owner: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
+  bic: z.string().regex(bicRegex, {message: "Bitte gib eine gültige BIC ein"}),
+  account_owner: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   check_privacy: z.boolean().refine(bool => bool === true, "Bitte stimme der Datenschutzerklärung zu"),
   additional_members: z.object({
-    first_name: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
-    last_name: z.string().min(1,{message: "Bitte gib mindestens ein Zeichen ein"}),
+    first_name: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
+    last_name: z.string().min(1,{message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
     gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
     birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }),
   }).array(),
