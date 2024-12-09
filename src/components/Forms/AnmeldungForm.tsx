@@ -1,10 +1,11 @@
 import React, { useRef, useState, useEffect } from "react"
 import SignaturePad from "react-signature-pad-wrapper"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { unknown, z } from "zod"
+import { setErrorMap, z } from "zod"
 import { useFieldArray, useForm, type FieldValues, type SubmitHandler } from "react-hook-form"
 import iban from "iban"
 import ReactInputMask from "react-input-mask"
+import { format } from "date-fns"
 
 const dontStartOrEndWhitespaceRegex = /^(?! ).*(?<! )$/
 const dontStartOrEndWhitespaceRegexMessage = "Das erste und das letzte Zeichen dürfen keine Leerzeichen sein"
@@ -18,7 +19,7 @@ const schema = z.object({
   first_name: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   last_name: z.string().min(1,{message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
-  birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }),
+  birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }).transform(date => format(date, "yyyy-MM-dd")),
   street: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   zip: z.string().regex(zipRegex, {message: "Bitte gib eine gültige PLZ ein"}),
   city: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
@@ -33,10 +34,10 @@ const schema = z.object({
     first_name: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
     last_name: z.string().min(1,{message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
     gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
-    birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }),
+    birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }).transform(date => format(date, "yyyy-MM-dd")),
   }).array(),
-  signature_membership: z.string().min(1, {message: "Bitte unterschreibe"}).default(""),
-  signature_sepa: z.string().min(1, {message: "Bitte unterschreibe"}).default(""),
+  signature_membership: z.string().min(1, {message: "Bitte gib eine Unterschrift"}).default(""),
+  signature_sepa: z.string().min(1, {message: "Bitte gib eine Unterschrift"}).default(""),
 })
 
 type Props = {}
@@ -66,7 +67,9 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    setValue
+    setValue,
+    setError,
+    reset
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
   })
@@ -78,6 +81,29 @@ function AnmeldungForm({}: Props): React.JSX.Element {
 
   const onSubmit = async (data: IFormInput) => {
     console.log(data)
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      const request = await fetch(import.meta.env.PUBLIC_MANAGER_SIGNUP_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      if (!request.ok) {
+        setError("root", {message: await request.text()})
+        return
+      }
+      reset()
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      setFormSuccess(true)
+      setTimeout(() => setFormSuccess(false), 3000)
+    } catch(e: unknown) {
+      if (e instanceof Error) {
+        setError("root", {message: e.message})
+        e.message
+      }
+    }
   }
 
   useEffect(() => {
@@ -99,497 +125,523 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     }
   }, [])
 
+  const [formSuccess, setFormSuccess] = useState(false)
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <h2 className="text-lg font-bold mb-2">Persönliche Daten</h2>
-      <div className="grid gap-6 mb-6 md:grid-cols-12">
-        <div className="md:col-span-6">
-          <label className="hidden">
-            Fülle dieses Feld nicht aus, wenn du ein Mensch bist:{" "}
-            <input {...register("bot_field")} />
-          </label>
-          <label
-            htmlFor="first_name"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Vorname
-          </label>
-          <input
-            {...register("first_name")}
-            type="text"
-            id="first_name"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Max"
-          />
-          {errors.first_name && <p className="text-red-500 mt-2">{errors.first_name?.message}</p>}
-        </div>
-        <div className="md:col-span-6">
-          <label
-            htmlFor="last_name"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Nachname
-          </label>
-          <input
-            {...register("last_name")}
-            id="last_name"
-            type="text"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Mustermann"
-          />
-          {errors.last_name && <p className="text-red-500 mt-2">{errors.last_name?.message}</p>}
-        </div>
-        <div className="md:col-span-6">
-          <label
-            htmlFor="gender"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Geschlecht
-          </label>
-          <select
-            {...register("gender")}
-            id="gender"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            defaultValue={""}
-          >
-            <option disabled value="">
-              Geschlecht wählen
-            </option>
-            <option value="m">männlich</option>
-            <option value="w">weiblich</option>
-            <option value="d">divers</option>
-          </select>
-          { errors.gender && <p className="text-red-500 mt-2">{errors.gender?.message}</p>}
-        </div>
-        <div className="md:col-span-6">
-          <label
-            htmlFor="birthday"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Geburtstag
-          </label>
-          <input
-            {...register("birthday")}
-            type="date"
-            id="birthday"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          />
-          {errors.birthday && <p className="text-red-500 mt-2">{errors.birthday?.message}</p>}
-        </div>
-      </div>
-      <h2 className="text-lg font-bold mb-2 mt-5">Adresse</h2>
-      <div className="grid gap-6 mb-6 md:grid-cols-12">
-        <div className="md:col-span-12">
-          <label
-            htmlFor="street"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Straße und Hausnummer
-          </label>
-          <input
-            {...register("street")}
-            type="text"
-            id="street"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Musterstraße 1"
-          />
-          {errors.street && <p className="text-red-500 mt-2">{errors.street?.message}</p>}
-        </div>
-        <div className="md:col-span-6">
-          <label
-            htmlFor="zip"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            PLZ
-          </label>
-          <input
-            {...register("zip")}
-            type="text"
-            id="zip"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="49733"
-          />
-          { errors.zip && <p className="text-red-500 mt-2">{errors.zip?.message}</p>}
-
-        </div>
-        <div className="md:col-span-6">
-          <label
-            htmlFor="city"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Ort
-          </label>
-          <input
-            {...register("city")}
-            type="text"
-            id="city"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Haren"
-          />
-          {errors.city && <p className="text-red-500 mt-2">{errors.city?.message}</p>}
-        </div>
-      </div>
-      <h2 className="text-lg font-bold mb-2 mt-5">Kontakt</h2>
-      <div className="grid gap-6 mb-6 md:grid-cols-12">
-        <div className="md:col-span-6">
-          <label
-            htmlFor="telephone"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Telefon
-          </label>
-          <input
-            {...register("telephone")}
-            type="tel"
-            id="telephone"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="05932 1234"
-          />
-          {errors.telephone && <p className="text-red-500 mt-2">{errors.telephone?.message}</p>}
-        </div>
-        <div className="md:col-span-6">
-          <label
-            htmlFor="mobile"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Mobil
-          </label>
-          <input
-            {...register("mobile")}
-            type="tel"
-            id="mobile"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="0157 1234"
-          />
-          {errors.mobile && <p className="text-red-500 mt-2">{errors.mobile?.message}</p>}
-        </div>
-        <div className="md:col-span-12">
-          <label
-            htmlFor="email"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            E-Mail-Adresse
-          </label>
-          <input
-            {...register("email")}
-            type="email"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="max.mustermann@googlemail.com"
-          />
-          {errors.email && <p className="text-red-500 mt-2">{errors.email?.message}</p>}
-        </div>
-      </div>
-      {fields.length > 0 && (
-        <h2 className="text-lg font-bold mb-2">Weitere Mitglieder</h2>
-      )}
-      {fields &&
-        fields.map((field, index) => {
-          return (
-            <div key={field.id}>
-              <div className="flex justify-between items-center">
-                <h3 className="font-bold mb-2">Mitglied {index + 2}</h3>
-                <button
-                  type="button"
-                  onClick={() => remove(index)}
-                  className="h-fit text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:ring-red-300 focus:outline-none font-medium rounded-lg text-sm p-1 text-center inline-flex items-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={1.5}
-                    stroke="currentColor"
-                    className="w-6 h-6"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-                    />
-                  </svg>
-                </button>
-              </div>
-              <div className="grid gap-6 mb-6 md:grid-cols-12">
-                <div className="md:col-span-6">
-                  <label
-                    htmlFor={`additional_members.${index}.first_name`}
-                    className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-                  >
-                    Vorname
-                  </label>
-                  <input
-                    {...register(`additional_members.${index}.first_name` as const)}
-                    type="text"
-                    id={`additional_members.${index}.first_name`}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    placeholder="Max"
-                  />
-                  { errors.additional_members?.[index]?.first_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.first_name?.message}</p>}
-                </div>
-                <div className="md:col-span-6">
-                  <label
-                    htmlFor={`additional_members.${index}.last_name`}
-                    className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-                  >
-                    Nachname
-                  </label>
-                  <input
-                    {...register(`additional_members.${index}.last_name` as const)}
-                    type="text"
-                    id={`additional_members.${index}.last_name`}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    placeholder="Mustermann"
-                  />
-                  { errors.additional_members?.[index]?.last_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.last_name?.message}</p>}
-                </div>
-                <div className="md:col-span-6">
-                  <label
-                    htmlFor={`additional_members.${index}.gender`}
-                    className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-                  >
-                    Geschlecht
-                  </label>
-                  <select
-                    {...register(`additional_members.${index}.gender` as const)}
-                    id={`additional_members.${index}.gender`}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    defaultValue={""}
-                  >
-                    <option disabled value="">
-                      Geschlecht wählen
-                    </option>
-                    <option value="m">männlich</option>
-                    <option value="w">weiblich</option>
-                    <option value="d">divers</option>
-                  </select>
-                  { errors.additional_members?.[index]?.gender && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.gender?.message}</p> }
-                </div>
-                <div className="md:col-span-6">
-                  <label
-                    htmlFor={`additional_members.${index}.birthday`}
-                    className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-                  >
-                    Geburtstag
-                  </label>
-                  <input
-                    {...register(`additional_members.${index}.birthday` as const)}
-                    type="date"
-                    id={`additional_members.${index}.birthday`}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  />
-                  { errors.additional_members?.[index]?.birthday && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.birthday?.message}</p> }
-                </div>
-              </div>
-            </div>
-          )
-        })}
-      {fields.length <= 6 && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => append({first_name: "", last_name: "", gender: "" as "m"|"w"|"d", birthday: "" as unknown as Date})}
-            className="w-full sm:w-fit flex justify-center text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-          >
-            Weiteres Mitglied hinzufügen
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className="rtl:rotate-180 w-6 h-6 ms-2"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-              />
-            </svg>
-          </button>
-        </div>
-      )}
-
-      <div className="grid gap-6 mb-6 md:grid-cols-12 pt-4 mt-12">
-        <p className="md:col-span-12">
-          Hiermit beantrage ich die Mitgliedschaft im Schwimmverein Haren e. V.
-          und erkläre, dass ich die{" "}
-          <a
-            href="/ueber-uns/satzung/"
-            className="text-blue-600 hover:underline"
-            target="_blank"
-          >
-            Satzung
-          </a>{" "}
-          anerkenne. Ich bin mit der Veröffentlichung von Fotos im Rahmen der
-          Vereinsaktivitäten einverstanden (§22, §23 Kunsturhebergesetz). Die
-          Veröffentlichung darf auch erfolgen, wenn ich selbst (oder Sohn/
-          Tochter) abgebildet oder Teil eines Fotomotivs bin. Die Zustimmung ist
-          jederzeit widerrufbar. Die Informationspflichten gemäß Artikel 13 und
-          14 DSGVO habe ich gelesen und zur Kenntnis genommen.
-        </p>
-        <div className="md:col-span-12 flex flex-col items-center">
-          <div className="w-full border border-black max-w-2xl">
-            <SignaturePad
-              ref={signatureRef}
-              height={200}
-              redrawOnResize={true}
-            />
-          </div>
-          <span className="md:col-span-12">
-            Unterschrift (bei Minderjährigen ges. Vertreter)
-          </span>
-          { errors.signature_membership && <p className="text-red-500 mt-2">{errors.signature_membership?.message}</p> }
-          <button
-            type="button"
-            onClick={resetSignature}
-            className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
-          >
-            Unterschrift zurücksetzen
-          </button>
-        </div>
-      </div>
-      <h2 className="text-lg font-bold mb-2 mt-10">
-        Einzugsermächtigung / SEPA-Lastschriftmandat
-      </h2>
-      <div className="grid gap-6 mb-6 md:grid-cols-12">
-        <div className="md:col-span-8">
-          <label
-            htmlFor="IBAN"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            IBAN
-          </label>
-          <ReactInputMask
-            // mask options
-            mask={"aa99 9999 9999 9999 9999 99"}
-            alwaysShowMask={false}
-            maskPlaceholder=''
-            beforeMaskedStateChange={({nextState}) => {
-              let {value} = nextState
-              value = value.toUpperCase()
-              setValue("iban", value)
-              return {
-                ...nextState,
-                value
-              }
-            }}
-            // input options
-            {...register("iban")}
-            type="text"
-            id="IBAN"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="DE02 1203 0000 0000 2020 51"
-          />
-          { errors.iban && <p className="text-red-500 mt-2">{errors.iban?.message}</p> }
-        </div>
-        <div className="md:col-span-4">
-          <label
-            htmlFor="bic"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            BIC
-          </label>
-          <input
-            {...register("bic")}
-            type="text"
-            id="bic"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="GENODEF1LTH"
-          />
-          { errors.bic && <p className="text-red-500 mt-2">{errors.bic?.message}</p> }
-        </div>
-        <div className="md:col-span-12">
-          <label
-            htmlFor="account_owner"
-            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
-          >
-            Kontoinhaber
-          </label>
-          <input
-            {...register("account_owner")}
-            type="text"
-            id="account_owner"
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="Max Mustermann"
-          />
-          { errors.account_owner && <p className="text-red-500 mt-2">{errors.account_owner?.message}</p> }
-        </div>
-        <p className="md:col-span-12">
-          Schwimmverein Haren e.V., Tannenstraße 8, 26892 Kluse <br />
-          Gläubiger-Identifikationsnummer: DE06ZZZ00000510857
-        </p>
-        <p className="md:col-span-12">
-          <strong>SEPA-Lastschrift-Mandat</strong>
-          <br />
-          Ich ermächtige den Schwimmverein Haren e. V., Zahlungen von meinem
-          Konto mittles Lastschrift einzuziehen. Zugleich weise ich mein
-          Kreditinstitut an, die vom Schwimmverein Haren e.V. auf mein Konto
-          gezogenen Lastschriften einzulösen. <br />
-        </p>
-        <div className="md:col-span-12">
-          <strong>Hinweis: </strong>Ich kann innerhalb von acht Wochen,
-          beginnend mit dem Belastungsdatum, die Erstattung des belasteten
-          Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut
-          vereinbarten Bedingungen.
-        </div>
-        <div className="md:col-span-12 flex flex-col items-center">
-          <div className="w-full border border-black max-w-2xl">
-            <SignaturePad
-              ref={signatureSepaRef}
-              height={200}
-              redrawOnResize={true}
-            />
-          </div>
-          <span className="md:col-span-12">
-            Unterschrift (bei Minderjährigen ges. Vertreter)
-          </span>
-          { errors.signature_sepa && <p className="text-red-500 mt-2">{errors.signature_sepa?.message}</p> }
-          <button
-            type="button"
-            onClick={resetSignatureSepa}
-            className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
-          >
-            Unterschrift zurücksetzen
-          </button>
-        </div>
-      </div>
-      <div className="mb-6">
-        <div className="flex items-start ">
-          <div className="flex items-center h-5">
-            <input
-              {...register("check_privacy")}
-              id="remember"
-              type="checkbox"
-              value=""
-              className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300"
-            />
-          </div>
-          <label
-            htmlFor="remember"
-            className="ml-2 text-sm font-medium text-gray-900"
-          >
-            Ich habe die{" "}
-            <a
-              href="/datenschutzerklärung/"
-              target="_blank"
-              className="text-blue-600 hover:underline"
-            >
-              Datenschutzerklärung
-            </a>{" "}
-            des Schwimmvereins Haren e.V. gelesen und stimme der
-            Weiterverarbeitung meiner Daten für die Anmeldung zu.
-          </label>
-        </div>
-        {errors.check_privacy && <p className="text-red-500 mt-2">{errors.check_privacy?.message}</p> }
-      </div>
-      <button
-        disabled={isSubmitting}
-        type="submit"
-        className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-5 py-2.5 text-center"
+    <div>
+      <div
+        id="form-success"
+        className={(formSuccess ? "flex" : "hidden") + " flex mb-6 p-4 text-sm text-gray-700 bg-gray-100 rounded-lg"}
+        role="alert"
       >
-        Abschicken
-      </button>
-    </form>
+        <svg
+          aria-hidden="true"
+          className="flex-shrink-0 inline w-5 h-5 mr-3"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+          ><path
+            fill-rule="evenodd"
+            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+            clip-rule="evenodd"></path>
+        </svg>
+        <span className="sr-only">Anmeldeformular erfolgreich</span>
+        <div>
+          <span className="font-medium">Anmeldeformular erfolgreich abgeschickt! Die Anmeldung wird zeitnah bearbeitet und Sie bekommen dann eine Bestätigungs-E-Mail.</span>
+        </div>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <h2 className="text-lg font-bold mb-2">Persönliche Daten</h2>
+        <div className="grid gap-6 mb-6 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <label className="hidden">
+              Fülle dieses Feld nicht aus, wenn du ein Mensch bist:{" "}
+              <input {...register("bot_field")} />
+            </label>
+            <label
+              htmlFor="first_name"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Vorname *
+            </label>
+            <input
+              {...register("first_name")}
+              type="text"
+              id="first_name"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="Max"
+            />
+            {errors.first_name && <p className="text-red-500 mt-2">{errors.first_name?.message}</p>}
+          </div>
+          <div className="md:col-span-6">
+            <label
+              htmlFor="last_name"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Nachname *
+            </label>
+            <input
+              {...register("last_name")}
+              id="last_name"
+              type="text"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="Mustermann"
+            />
+            {errors.last_name && <p className="text-red-500 mt-2">{errors.last_name?.message}</p>}
+          </div>
+          <div className="md:col-span-6">
+            <label
+              htmlFor="gender"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Geschlecht *
+            </label>
+            <select
+              {...register("gender")}
+              id="gender"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              defaultValue={""}
+            >
+              <option disabled value="">
+                Geschlecht wählen
+              </option>
+              <option value="m">männlich</option>
+              <option value="w">weiblich</option>
+              <option value="d">divers</option>
+            </select>
+            { errors.gender && <p className="text-red-500 mt-2">{errors.gender?.message}</p>}
+          </div>
+          <div className="md:col-span-6">
+            <label
+              htmlFor="birthday"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Geburtstag *
+            </label>
+            <input
+              {...register("birthday")}
+              type="date"
+              id="birthday"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            />
+            {errors.birthday && <p className="text-red-500 mt-2">{errors.birthday?.message}</p>}
+          </div>
+        </div>
+        <h2 className="text-lg font-bold mb-2 mt-5">Adresse</h2>
+        <div className="grid gap-6 mb-6 md:grid-cols-12">
+          <div className="md:col-span-12">
+            <label
+              htmlFor="street"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Straße und Hausnummer *
+            </label>
+            <input
+              {...register("street")}
+              type="text"
+              id="street"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="Musterstraße 1"
+            />
+            {errors.street && <p className="text-red-500 mt-2">{errors.street?.message}</p>}
+          </div>
+          <div className="md:col-span-6">
+            <label
+              htmlFor="zip"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              PLZ *
+            </label>
+            <input
+              {...register("zip")}
+              type="text"
+              id="zip"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="49733"
+            />
+            { errors.zip && <p className="text-red-500 mt-2">{errors.zip?.message}</p>}
+
+          </div>
+          <div className="md:col-span-6">
+            <label
+              htmlFor="city"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Ort *
+            </label>
+            <input
+              {...register("city")}
+              type="text"
+              id="city"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="Haren"
+            />
+            {errors.city && <p className="text-red-500 mt-2">{errors.city?.message}</p>}
+          </div>
+        </div>
+        <h2 className="text-lg font-bold mb-2 mt-5">Kontakt</h2>
+        <div className="grid gap-6 mb-6 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <label
+              htmlFor="telephone"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Telefon *
+            </label>
+            <input
+              {...register("telephone")}
+              type="tel"
+              id="telephone"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="05932 1234"
+            />
+            {errors.telephone && <p className="text-red-500 mt-2">{errors.telephone?.message}</p>}
+          </div>
+          <div className="md:col-span-6">
+            <label
+              htmlFor="mobile"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Mobil *
+            </label>
+            <input
+              {...register("mobile")}
+              type="tel"
+              id="mobile"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="0157 1234"
+            />
+            {errors.mobile && <p className="text-red-500 mt-2">{errors.mobile?.message}</p>}
+          </div>
+          <div className="md:col-span-12">
+            <label
+              htmlFor="email"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              E-Mail-Adresse *
+            </label>
+            <input
+              {...register("email")}
+              type="email"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="max.mustermann@googlemail.com"
+            />
+            {errors.email && <p className="text-red-500 mt-2">{errors.email?.message}</p>}
+          </div>
+        </div>
+        {fields.length > 0 && (
+          <h2 className="text-lg font-bold mb-2">Weitere Mitglieder</h2>
+        )}
+        {fields &&
+          fields.map((field, index) => {
+            return (
+              <div key={field.id}>
+                <div className="flex justify-between items-center">
+                  <h3 className="font-bold mb-2">Mitglied {index + 2}</h3>
+                  <button
+                    type="button"
+                    onClick={() => remove(index)}
+                    className="h-fit text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:ring-red-300 focus:outline-none font-medium rounded-lg text-sm p-1 text-center inline-flex items-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={1.5}
+                      stroke="currentColor"
+                      className="w-6 h-6"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div className="grid gap-6 mb-6 md:grid-cols-12">
+                  <div className="md:col-span-6">
+                    <label
+                      htmlFor={`additional_members.${index}.first_name`}
+                      className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+                    >
+                      Vorname *
+                    </label>
+                    <input
+                      {...register(`additional_members.${index}.first_name` as const)}
+                      type="text"
+                      id={`additional_members.${index}.first_name`}
+                      className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      placeholder="Max"
+                    />
+                    { errors.additional_members?.[index]?.first_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.first_name?.message}</p>}
+                  </div>
+                  <div className="md:col-span-6">
+                    <label
+                      htmlFor={`additional_members.${index}.last_name`}
+                      className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+                    >
+                      Nachname *
+                    </label>
+                    <input
+                      {...register(`additional_members.${index}.last_name` as const)}
+                      type="text"
+                      id={`additional_members.${index}.last_name`}
+                      className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      placeholder="Mustermann"
+                    />
+                    { errors.additional_members?.[index]?.last_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.last_name?.message}</p>}
+                  </div>
+                  <div className="md:col-span-6">
+                    <label
+                      htmlFor={`additional_members.${index}.gender`}
+                      className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+                    >
+                      Geschlecht *
+                    </label>
+                    <select
+                      {...register(`additional_members.${index}.gender` as const)}
+                      id={`additional_members.${index}.gender`}
+                      className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      defaultValue={""}
+                    >
+                      <option disabled value="">
+                        Geschlecht wählen
+                      </option>
+                      <option value="m">männlich</option>
+                      <option value="w">weiblich</option>
+                      <option value="d">divers</option>
+                    </select>
+                    { errors.additional_members?.[index]?.gender && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.gender?.message}</p> }
+                  </div>
+                  <div className="md:col-span-6">
+                    <label
+                      htmlFor={`additional_members.${index}.birthday`}
+                      className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+                    >
+                      Geburtstag *
+                    </label>
+                    <input
+                      {...register(`additional_members.${index}.birthday` as const)}
+                      type="date"
+                      id={`additional_members.${index}.birthday`}
+                      className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    />
+                    { errors.additional_members?.[index]?.birthday && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.birthday?.message}</p> }
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        {fields.length <= 6 && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => append({first_name: "", last_name: "", gender: "" as "m"|"w"|"d", birthday: ""})}
+              className="w-full sm:w-fit flex justify-center text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            >
+              Weiteres Mitglied hinzufügen
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="rtl:rotate-180 w-6 h-6 ms-2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+              </svg>
+            </button>
+          </div>
+        )}
+
+        <div className="grid gap-6 mb-6 md:grid-cols-12 pt-4 mt-12">
+          <p className="md:col-span-12">
+            Hiermit beantrage ich die Mitgliedschaft im Schwimmverein Haren e. V.
+            und erkläre, dass ich die{" "}
+            <a
+              href="/ueber-uns/satzung/"
+              className="text-blue-600 hover:underline"
+              target="_blank"
+            >
+              Satzung
+            </a>{" "}
+            anerkenne. Ich bin mit der Veröffentlichung von Fotos im Rahmen der
+            Vereinsaktivitäten einverstanden (§22, §23 Kunsturhebergesetz). Die
+            Veröffentlichung darf auch erfolgen, wenn ich selbst (oder Sohn/
+            Tochter) abgebildet oder Teil eines Fotomotivs bin. Die Zustimmung ist
+            jederzeit widerrufbar. Die Informationspflichten gemäß Artikel 13 und
+            14 DSGVO habe ich gelesen und zur Kenntnis genommen.
+          </p>
+          <div className="md:col-span-12 flex flex-col items-center">
+            <div className="w-full border border-black max-w-2xl">
+              <SignaturePad
+                ref={signatureRef}
+                height={200}
+                redrawOnResize={true}
+              />
+            </div>
+            <span className="md:col-span-12">
+              Unterschrift (bei Minderjährigen ges. Vertreter) *
+            </span>
+            { errors.signature_membership && <p className="text-red-500 mt-2">{errors.signature_membership?.message}</p> }
+            <button
+              type="button"
+              onClick={resetSignature}
+              className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
+            >
+              Unterschrift zurücksetzen
+            </button>
+          </div>
+        </div>
+        <h2 className="text-lg font-bold mb-2 mt-10">
+          Einzugsermächtigung / SEPA-Lastschriftmandat
+        </h2>
+        <div className="grid gap-6 mb-6 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <label
+              htmlFor="IBAN"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              IBAN *
+            </label>
+            <ReactInputMask
+              // mask options
+              mask={"aa99 9999 9999 9999 9999 99"}
+              alwaysShowMask={false}
+              maskPlaceholder=''
+              beforeMaskedStateChange={({nextState}) => {
+                let {value} = nextState
+                value = value.toUpperCase()
+                setValue("iban", value)
+                return {
+                  ...nextState,
+                  value
+                }
+              }}
+              // input options
+              {...register("iban")}
+              type="text"
+              id="IBAN"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="DE02 1203 0000 0000 2020 51"
+            />
+            { errors.iban && <p className="text-red-500 mt-2">{errors.iban?.message}</p> }
+          </div>
+          <div className="md:col-span-4">
+            <label
+              htmlFor="bic"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              BIC *
+            </label>
+            <input
+              {...register("bic")}
+              type="text"
+              id="bic"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="GENODEF1LTH"
+            />
+            { errors.bic && <p className="text-red-500 mt-2">{errors.bic?.message}</p> }
+          </div>
+          <div className="md:col-span-12">
+            <label
+              htmlFor="account_owner"
+              className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+            >
+              Kontoinhaber *
+            </label>
+            <input
+              {...register("account_owner")}
+              type="text"
+              id="account_owner"
+              className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+              placeholder="Max Mustermann"
+            />
+            { errors.account_owner && <p className="text-red-500 mt-2">{errors.account_owner?.message}</p> }
+          </div>
+          <p className="md:col-span-12">
+            Schwimmverein Haren e.V., Tannenstraße 8, 26892 Kluse <br />
+            Gläubiger-Identifikationsnummer: DE06ZZZ00000510857
+          </p>
+          <p className="md:col-span-12">
+            <strong>SEPA-Lastschrift-Mandat</strong>
+            <br />
+            Ich ermächtige den Schwimmverein Haren e. V., Zahlungen von meinem
+            Konto mittles Lastschrift einzuziehen. Zugleich weise ich mein
+            Kreditinstitut an, die vom Schwimmverein Haren e.V. auf mein Konto
+            gezogenen Lastschriften einzulösen. <br />
+          </p>
+          <div className="md:col-span-12">
+            <strong>Hinweis: </strong>Ich kann innerhalb von acht Wochen,
+            beginnend mit dem Belastungsdatum, die Erstattung des belasteten
+            Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut
+            vereinbarten Bedingungen.
+          </div>
+          <div className="md:col-span-12 flex flex-col items-center">
+            <div className="w-full border border-black max-w-2xl">
+              <SignaturePad
+                ref={signatureSepaRef}
+                height={200}
+                redrawOnResize={true}
+              />
+            </div>
+            <span className="md:col-span-12">
+              Unterschrift (bei Minderjährigen ges. Vertreter) *
+            </span>
+            { errors.signature_sepa && <p className="text-red-500 mt-2">{errors.signature_sepa?.message}</p> }
+            <button
+              type="button"
+              onClick={resetSignatureSepa}
+              className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
+            >
+              Unterschrift zurücksetzen
+            </button>
+          </div>
+        </div>
+        <div className="mb-6">
+          <div className="flex items-start ">
+            <div className="flex items-center h-5">
+              <input
+                {...register("check_privacy")}
+                id="remember"
+                type="checkbox"
+                value=""
+                className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300"
+              />
+            </div>
+            <label
+              htmlFor="remember"
+              className="ml-2 text-sm font-medium text-gray-900"
+            >
+              Ich habe die{" "}
+              <a
+                href="/datenschutzerklärung/"
+                target="_blank"
+                className="text-blue-600 hover:underline"
+              >
+                Datenschutzerklärung
+              </a>{" "}
+              des Schwimmvereins Haren e.V. gelesen und stimme der
+              Weiterverarbeitung meiner Daten für die Anmeldung zu.
+            </label>
+          </div>
+          {errors.check_privacy && <p className="text-red-500 mt-2">{errors.check_privacy?.message}</p> }
+        </div>
+        <button
+          disabled={isSubmitting}
+          type="submit"
+          className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-5 py-2.5 text-center"
+        >
+          {isSubmitting ? "Lädt..." : "Abschicken"}
+        </button>
+        { errors.root && <p className="text-red-500 mt-2">{errors.root?.message}</p> }
+      </form>
+    </div>
   )
 }
 
