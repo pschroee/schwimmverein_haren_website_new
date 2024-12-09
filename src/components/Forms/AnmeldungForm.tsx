@@ -1,14 +1,38 @@
 import React, { useRef, useState, useEffect } from "react"
 import SignaturePad from "react-signature-pad-wrapper"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { unknown, z } from "zod"
+import { useFieldArray, useForm, type FieldValues, type SubmitHandler } from "react-hook-form"
+import iban from "iban"
+import ReactInputMask from "react-input-mask"
+
+const schema = z.object({
+  bot_field: z.string().refine(data => !data, {message: "Dieses Feld muss leer sein"}),
+  first_name: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
+  last_name: z.string().min(1,{message: "Bitte gib mindestens ein Zeichen ein"}),
+  gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
+  birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }),
+  street: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
+  zip: z.string().regex(/^[1-9]\d{4}$/, {message: "Bitte gib eine gültige PLZ ein"}),
+  city: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
+  telephone: z.string().min(3, {message: "Bitte gib mindestens 3 Zeichen ein"}).regex(/^[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*$/, {message: "Bitte gib ein gültige Telefonnummer an"}),
+  mobile: z.string().min(3, {message: "Bitte gib mindestens 3 Zeichen ein"}).regex(/^[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*$/, {message: "Bitte gib eine gültige Telefonnummer an"}),
+  email: z.string().email({message: "Bitte gib eine gültige E-Mail-Adresse ein"}),
+  iban: z.string().transform(value => value.replaceAll(" ", "")).refine(data => iban.isValid(data), {message: "Bitte gib ein gültige IBAN ein"}),
+  bic: z.string().regex(/^([A-Z]{6}[A-Z2-9][A-NP-Z1-9])(X{3}|[A-WY-Z0-9][A-Z0-9]{2})?$/, {message: "Bitte gib eine gültige BIC ein"}),
+  account_owner: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
+  check_privacy: z.boolean().refine(bool => bool === true, "Bitte stimme der Datenschutzerklärung zu"),
+  additional_members: z.object({
+    first_name: z.string().min(1, {message: "Bitte gib mindestens ein Zeichen ein"}),
+    last_name: z.string().min(1,{message: "Bitte gib mindestens ein Zeichen ein"}),
+    gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
+    birthday: z.coerce.date({errorMap: () => ({message: "Bitte gib ein Geburtsdatum ein"})}).refine((data) => data < new Date(), { message: "Das Geburtsdatum darf nicht in der Zukunft liegen" }).refine((data) => data.getFullYear() >= 1900, { message: "Das Jahr muss mindestens 1900 betragen" }),
+  }).array(),
+  signature_membership: z.string().min(1, {message: "Bitte unterschreibe"}).default(""),
+  signature_sepa: z.string().min(1, {message: "Bitte unterschreibe"}).default(""),
+})
 
 type Props = {}
-
-type Mitglied = {
-  first_name: string
-  last_name: string
-  gender: string
-  birthday: string
-}
 
 function AnmeldungForm({}: Props): React.JSX.Element {
   const signatureRef = useRef<SignaturePad>(null)
@@ -17,47 +41,65 @@ function AnmeldungForm({}: Props): React.JSX.Element {
   function resetSignature() {
     if (signatureRef.current) {
       signatureRef.current.clear()
+      setValue("signature_membership", "", {shouldValidate: true})
     }
   }
 
   function resetSignatureSepa() {
     if (signatureSepaRef.current) {
       signatureSepaRef.current.clear()
+      setValue("signature_sepa", "", {shouldValidate: true})
     }
   }
 
-  const [weitereMitglieder, setWeitereMitglieder] = useState<Mitglied[]>([])
+  type IFormInput = z.infer<typeof schema>;
 
-  function addEmptyWeiteresMitglied() {
-    const emptyMitglied: Mitglied = {
-      first_name: "",
-      last_name: "",
-      gender: "",
-      birthday: "",
+  const {
+    control,
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    setValue
+  } = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+  })
+
+  const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
+    control,
+    name: "additional_members",
+  });
+
+  const onSubmit = async (data: IFormInput) => {
+    console.log(data)
+  }
+
+  useEffect(() => {
+    if (signatureRef.current) {
+      signatureRef.current.instance.addEventListener("afterUpdateStroke", () => {
+        const dataUrl = signatureRef.current?.toDataURL()
+        if (dataUrl) {
+          setValue("signature_membership", dataUrl, {shouldValidate: true})
+        }
+      })
     }
-    addWeiteresMitglied(emptyMitglied)
-  }
-
-  function addWeiteresMitglied(mitglied: Mitglied) {
-    setWeitereMitglieder((prev) => [...prev, mitglied])
-  }
-
-  function handleAddWeiteresMitglied() {
-    addEmptyWeiteresMitglied()
-  }
-
-  function removeWeitersMitglied(index: number) {
-    setWeitereMitglieder((prev) => prev.filter((_, i) => i !== index))
-  }
+    if (signatureSepaRef.current) {
+      signatureSepaRef.current.instance.addEventListener("afterUpdateStroke", () => {
+        const dataUrl = signatureSepaRef.current?.toDataURL()
+        if (dataUrl) {
+          setValue("signature_sepa", dataUrl, {shouldValidate: true})
+        }
+      })
+    }
+  }, [])
 
   return (
-    <form>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <h2 className="text-lg font-bold mb-2">Persönliche Daten</h2>
       <div className="grid gap-6 mb-6 md:grid-cols-12">
         <div className="md:col-span-6">
           <label className="hidden">
             Fülle dieses Feld nicht aus, wenn du ein Mensch bist:{" "}
-            <input name="bot-field" />
+            <input {...register("bot_field")} />
           </label>
           <label
             htmlFor="first_name"
@@ -66,13 +108,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Vorname
           </label>
           <input
+            {...register("first_name")}
             type="text"
             id="first_name"
-            name="first_name"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Max"
-            required
           />
+          {errors.first_name && <p className="text-red-500 mt-2">{errors.first_name?.message}</p>}
         </div>
         <div className="md:col-span-6">
           <label
@@ -82,13 +124,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Nachname
           </label>
           <input
-            type="text"
+            {...register("last_name")}
             id="last_name"
-            name="last_name"
+            type="text"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Mustermann"
-            required
           />
+          {errors.last_name && <p className="text-red-500 mt-2">{errors.last_name?.message}</p>}
         </div>
         <div className="md:col-span-6">
           <label
@@ -98,10 +140,9 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Geschlecht
           </label>
           <select
+            {...register("gender")}
             id="gender"
-            name="gender"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            required
             defaultValue={""}
           >
             <option disabled value="">
@@ -111,6 +152,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             <option value="w">weiblich</option>
             <option value="d">divers</option>
           </select>
+          { errors.gender && <p className="text-red-500 mt-2">{errors.gender?.message}</p>}
         </div>
         <div className="md:col-span-6">
           <label
@@ -120,12 +162,12 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Geburtstag
           </label>
           <input
+            {...register("birthday")}
             type="date"
-            name="birthday"
             id="birthday"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            required
           />
+          {errors.birthday && <p className="text-red-500 mt-2">{errors.birthday?.message}</p>}
         </div>
       </div>
       <h2 className="text-lg font-bold mb-2 mt-5">Adresse</h2>
@@ -138,13 +180,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Straße und Hausnummer
           </label>
           <input
+            {...register("street")}
             type="text"
             id="street"
-            name="street"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Musterstraße 1"
-            required
           />
+          {errors.street && <p className="text-red-500 mt-2">{errors.street?.message}</p>}
         </div>
         <div className="md:col-span-6">
           <label
@@ -154,14 +196,14 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             PLZ
           </label>
           <input
+            {...register("zip")}
             type="text"
-            name="zip"
-            pattern="^[1-9]\d{4}$"
             id="zip"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="49733"
-            required
           />
+          { errors.zip && <p className="text-red-500 mt-2">{errors.zip?.message}</p>}
+
         </div>
         <div className="md:col-span-6">
           <label
@@ -171,13 +213,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Ort
           </label>
           <input
+            {...register("city")}
             type="text"
-            name="city"
             id="city"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Haren"
-            required
           />
+          {errors.city && <p className="text-red-500 mt-2">{errors.city?.message}</p>}
         </div>
       </div>
       <h2 className="text-lg font-bold mb-2 mt-5">Kontakt</h2>
@@ -190,14 +232,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Telefon
           </label>
           <input
+            {...register("telephone")}
             type="tel"
-            name="telephone"
             id="telephone"
-            pattern="[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="05932 1234"
-            required
           />
+          {errors.telephone && <p className="text-red-500 mt-2">{errors.telephone?.message}</p>}
         </div>
         <div className="md:col-span-6">
           <label
@@ -207,14 +248,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Mobil
           </label>
           <input
+            {...register("mobile")}
             type="tel"
-            name="mobile"
             id="mobile"
-            pattern="[0-9]*\/*(\+49)*[ ]*(\([0-9]+\))*([ ]*(-|–)*[ ]*[0-9]+)*"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="0157 1234"
-            required
           />
+          {errors.mobile && <p className="text-red-500 mt-2">{errors.mobile?.message}</p>}
         </div>
         <div className="md:col-span-12">
           <label
@@ -224,26 +264,26 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             E-Mail-Adresse
           </label>
           <input
+            {...register("email")}
             type="email"
-            id="email"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="max.mustermann@googlemail.com"
-            required
           />
+          {errors.email && <p className="text-red-500 mt-2">{errors.email?.message}</p>}
         </div>
       </div>
-      {weitereMitglieder.length > 0 && (
+      {fields.length > 0 && (
         <h2 className="text-lg font-bold mb-2">Weitere Mitglieder</h2>
       )}
-      {weitereMitglieder &&
-        weitereMitglieder.map((mitglied, index) => {
+      {fields &&
+        fields.map((field, index) => {
           return (
-            <div key={index}>
+            <div key={field.id}>
               <div className="flex justify-between items-center">
                 <h3 className="font-bold mb-2">Mitglied {index + 2}</h3>
                 <button
                   type="button"
-                  onClick={() => removeWeitersMitglied(index)}
+                  onClick={() => remove(index)}
                   className="h-fit text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:ring-red-300 focus:outline-none font-medium rounded-lg text-sm p-1 text-center inline-flex items-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900"
                 >
                   <svg
@@ -264,53 +304,48 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               </div>
               <div className="grid gap-6 mb-6 md:grid-cols-12">
                 <div className="md:col-span-6">
-                  <label className="hidden">
-                    Fülle dieses Feld nicht aus, wenn du ein Mensch bist:{" "}
-                    <input name="bot-field" />
-                  </label>
                   <label
-                    htmlFor="first_name"
+                    htmlFor={`additional_members.${index}.first_name`}
                     className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
                   >
                     Vorname
                   </label>
                   <input
+                    {...register(`additional_members.${index}.first_name` as const)}
                     type="text"
-                    id="first_name"
-                    name="first_name"
+                    id={`additional_members.${index}.first_name`}
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                     placeholder="Max"
-                    required
                   />
+                  { errors.additional_members?.[index]?.first_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.first_name?.message}</p>}
                 </div>
                 <div className="md:col-span-6">
                   <label
-                    htmlFor="last_name"
+                    htmlFor={`additional_members.${index}.last_name`}
                     className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
                   >
                     Nachname
                   </label>
                   <input
+                    {...register(`additional_members.${index}.last_name` as const)}
                     type="text"
-                    id="last_name"
-                    name="last_name"
+                    id={`additional_members.${index}.last_name`}
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                     placeholder="Mustermann"
-                    required
                   />
+                  { errors.additional_members?.[index]?.last_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.last_name?.message}</p>}
                 </div>
                 <div className="md:col-span-6">
                   <label
-                    htmlFor="gender"
+                    htmlFor={`additional_members.${index}.gender`}
                     className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
                   >
                     Geschlecht
                   </label>
                   <select
-                    id="gender"
-                    name="gender"
+                    {...register(`additional_members.${index}.gender` as const)}
+                    id={`additional_members.${index}.gender`}
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    required
                     defaultValue={""}
                   >
                     <option disabled value="">
@@ -320,31 +355,32 @@ function AnmeldungForm({}: Props): React.JSX.Element {
                     <option value="w">weiblich</option>
                     <option value="d">divers</option>
                   </select>
+                  { errors.additional_members?.[index]?.gender && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.gender?.message}</p> }
                 </div>
                 <div className="md:col-span-6">
                   <label
-                    htmlFor="birthday"
+                    htmlFor={`additional_members.${index}.birthday`}
                     className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
                   >
                     Geburtstag
                   </label>
                   <input
+                    {...register(`additional_members.${index}.birthday` as const)}
                     type="date"
-                    name="birthday"
-                    id="birthday"
+                    id={`additional_members.${index}.birthday`}
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                    required
                   />
+                  { errors.additional_members?.[index]?.birthday && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.birthday?.message}</p> }
                 </div>
               </div>
             </div>
           )
         })}
-      {weitereMitglieder.length <= 6 && (
+      {fields.length <= 6 && (
         <div className="flex justify-center">
           <button
             type="button"
-            onClick={handleAddWeiteresMitglied}
+            onClick={() => append({first_name: "", last_name: "", gender: "" as "m"|"w"|"d", birthday: "" as unknown as Date})}
             className="w-full sm:w-fit flex justify-center text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
           >
             Weiteres Mitglied hinzufügen
@@ -395,6 +431,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           <span className="md:col-span-12">
             Unterschrift (bei Minderjährigen ges. Vertreter)
           </span>
+          { errors.signature_membership && <p className="text-red-500 mt-2">{errors.signature_membership?.message}</p> }
           <button
             type="button"
             onClick={resetSignature}
@@ -415,14 +452,28 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           >
             IBAN
           </label>
-          <input
+          <ReactInputMask
+            // mask options
+            mask={"aa99 9999 9999 9999 9999 99"}
+            alwaysShowMask={false}
+            maskPlaceholder=''
+            beforeMaskedStateChange={({nextState}) => {
+              let {value} = nextState
+              value = value.toUpperCase()
+              setValue("iban", value)
+              return {
+                ...nextState,
+                value
+              }
+            }}
+            // input options
+            {...register("iban")}
             type="text"
             id="IBAN"
-            name="IBAN"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            placeholder="DE02120300000000202051"
-            required
+            placeholder="DE02 1203 0000 0000 2020 51"
           />
+          { errors.iban && <p className="text-red-500 mt-2">{errors.iban?.message}</p> }
         </div>
         <div className="md:col-span-4">
           <label
@@ -432,14 +483,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             BIC
           </label>
           <input
+            {...register("bic")}
             type="text"
-            name="bic"
-            pattern="[A-Z]{6,6}[A-Z2-9][A-NP-Z0-9]([A-Z0-9]{3,3}){0,1}"
             id="bic"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="GENODEF1LTH"
-            required
           />
+          { errors.bic && <p className="text-red-500 mt-2">{errors.bic?.message}</p> }
         </div>
         <div className="md:col-span-12">
           <label
@@ -449,13 +499,13 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Kontoinhaber
           </label>
           <input
+            {...register("account_owner")}
             type="text"
-            name="account_owner"
             id="account_owner"
             className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Max Mustermann"
-            required
           />
+          { errors.account_owner && <p className="text-red-500 mt-2">{errors.account_owner?.message}</p> }
         </div>
         <p className="md:col-span-12">
           Schwimmverein Haren e.V., Tannenstraße 8, 26892 Kluse <br />
@@ -486,6 +536,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           <span className="md:col-span-12">
             Unterschrift (bei Minderjährigen ges. Vertreter)
           </span>
+          { errors.signature_sepa && <p className="text-red-500 mt-2">{errors.signature_sepa?.message}</p> }
           <button
             type="button"
             onClick={resetSignatureSepa}
@@ -495,33 +546,37 @@ function AnmeldungForm({}: Props): React.JSX.Element {
           </button>
         </div>
       </div>
-      <div className="flex items-start mb-6">
-        <div className="flex items-center h-5">
-          <input
-            id="remember"
-            type="checkbox"
-            value=""
-            className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300"
-            required
-          />
-        </div>
-        <label
-          htmlFor="remember"
-          className="ml-2 text-sm font-medium text-gray-900"
-        >
-          Ich habe die{" "}
-          <a
-            href="/datenschutzerklärung/"
-            target="_blank"
-            className="text-blue-600 hover:underline"
+      <div className="mb-6">
+        <div className="flex items-start ">
+          <div className="flex items-center h-5">
+            <input
+              {...register("check_privacy")}
+              id="remember"
+              type="checkbox"
+              value=""
+              className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300"
+            />
+          </div>
+          <label
+            htmlFor="remember"
+            className="ml-2 text-sm font-medium text-gray-900"
           >
-            Datenschutzerklärung
-          </a>{" "}
-          des Schwimmvereins Haren e.V. gelesen und stimme der
-          Weiterverarbeitung meiner Daten für die Anmeldung zu.
-        </label>
+            Ich habe die{" "}
+            <a
+              href="/datenschutzerklärung/"
+              target="_blank"
+              className="text-blue-600 hover:underline"
+            >
+              Datenschutzerklärung
+            </a>{" "}
+            des Schwimmvereins Haren e.V. gelesen und stimme der
+            Weiterverarbeitung meiner Daten für die Anmeldung zu.
+          </label>
+        </div>
+        {errors.check_privacy && <p className="text-red-500 mt-2">{errors.check_privacy?.message}</p> }
       </div>
       <button
+        disabled={isSubmitting}
         type="submit"
         className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-5 py-2.5 text-center"
       >
