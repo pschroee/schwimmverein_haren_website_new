@@ -286,7 +286,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               htmlFor="telephone"
               className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
             >
-              Telefon *
+              Telefon
             </label>
             <input
               {...register("telephone")}
@@ -302,7 +302,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               htmlFor="mobile"
               className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
             >
-              Mobil *
+              Mobil
             </label>
             <input
               {...register("mobile")}
