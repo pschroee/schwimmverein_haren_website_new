@@ -15,7 +15,7 @@ z. H. Friedhelm Schröer<br>
 Pfarrer-Niemann-Str. 5<br>
 49733 Haren<br>
 
-schicken.
+schicken. 
 
 Bitte bedenken Sie, dass es in den verschiedenen Gruppen Wartelisten gibt !
 
