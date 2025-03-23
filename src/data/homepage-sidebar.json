@@ -13,13 +13,6 @@
       "image": "/images/uploads/sidebar/snip_20221018173859.png",
       "title": "Kreisschwimmverband",
       "href": "http://www.kreisschwimmverband-emsland.de/index.htm"
-    },
-    {
-      "title": "Schwimmgut Logo",
-      "active": false,
-      "image": "/images/uploads/sidebar/schwimmgut_logo.png",
-      "href": "https://www.schwimm-gut.de/",
-      "external": false
     }
   ]
 }
