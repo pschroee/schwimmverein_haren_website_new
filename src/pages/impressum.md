@@ -46,8 +46,8 @@ Tannenstraße 8<br>
 
 ## Schwimmwart
 
-Marita Drees<br>
-Düneburger Weg 20<br>
+Christine Mäsker <br>
+D﻿iana Kamp <br>
 49733 Haren (Ems)<br>
 schwimmwart@schwimmverein-haren.de<br>
 
