@@ -54,6 +54,12 @@
       "href": "/spezial/übungsleiter-in-gesucht/",
       "externalLink": false,
       "body": "Wir suchen neue Übungsleiter. Für mehr Informationen auf diesem Beitrag klicken."
+    },
+    {
+      "externalLink": false,
+      "active": true,
+      "title": "Intensivschwimmkurse",
+      "body": "Aktuell werden keine Intensivschwimmkurse angeboten."
     }
   ]
 }
