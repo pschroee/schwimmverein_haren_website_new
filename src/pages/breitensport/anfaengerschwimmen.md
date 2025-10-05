@@ -6,7 +6,7 @@ breadcrumb:
     href: /breitensport/
   - title: Anfängerschwimmen
 ---
-Anmeldungen für das Anfängerschwimmen und Wassergewöhnung bei Claudia Gerdelmann per Mail an koordination-wassergewoehnung@schwimmverein-haren.de oder per Telefon 05932/903930.  
+Anmeldungen für das Anfängerschwimmen und Wassergewöhnung bei Claudia Gerdelmann per Mail an koordination-wassergewoehnung@schwimmverein-haren.de oder per Telefon 05932/903930.  .
 
 Unsere „Montagsgruppe" besteht aus 6 Einzelgruppen, in denen die Kinder von - Wassergewöhnung über - Anfängerschwimmen mit Seepferdchenabzeichen nach - Sicheres Schwimmen mit Seepferdchenabzeichen und - Schwimmen mit Bronzeabzeichen , - Schwimmen mit Silberabzeichen , -Schwimmen mit Silber- oder Goldabzeichen auf die jeweiligen Bahnen eingeteilt werden.
 
