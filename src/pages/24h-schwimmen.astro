@@ -14,7 +14,9 @@ import type { NavItem } from "../types"
 
 const slugger = new GithubSlugger()
 
-const navItems24h = await Astro.glob("../data/24h-schwimmen/*.md")
+const navItems24h = Object.values(
+  import.meta.glob("../data/24h-schwimmen/*.md", { eager: true })
+) as any[]
 
 let navItems: NavItem[] = [
   ...NAVITEMS,
@@ -22,8 +24,8 @@ let navItems: NavItem[] = [
     title: "24h Schwimmen",
     href: "/24h-schwimmen/",
     subnav: navItems24h
-      .filter((item) => !item.frontmatter.draft)
-      .map((item) => {
+      .filter((item: any) => !item.frontmatter.draft)
+      .map((item: any) => {
         const slug = slugger.slug(item.frontmatter.title)
         return {
           title: item.frontmatter.title,
