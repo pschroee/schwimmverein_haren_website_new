@@ -5,7 +5,9 @@ import Layout from "../../layouts/Layout.astro"
 export async function getStaticPaths() {
   const GithubSlugger = (await import("github-slugger")).default
   const slugger = new GithubSlugger()
-  const items: any = await Astro.glob("../../data/24h-schwimmen/*.md")
+  const items: any = Object.values(
+    import.meta.glob("../../data/24h-schwimmen/*.md", { eager: true })
+  )
 
   return items
     .filter((item: any) => !item.frontmatter.draft)
