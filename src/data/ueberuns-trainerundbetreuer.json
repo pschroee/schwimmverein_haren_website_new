@@ -1,16 +1,6 @@
 {
   "trainerundbetreuer": [
     {
-      "name": "Anna Held",
-      "function": "Trainerin",
-      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg"
-    },
-    {
-      "name": "Carolin Veenker",
-      "function": "Trainerin",
-      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg"
-    },
-    {
       "name": "Heike Janning",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
       "function": "Trainerin",
@@ -25,11 +15,6 @@
       "name": "Katrin Sibum",
       "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
       "function": "Trainerin"
-    },
-    {
-      "name": "Lennard Drees",
-      "image": "/images/uploads/trainerundbetreuer/0_kein_foto.jpg",
-      "function": "Trainer Landtraining"
     },
     {
       "name": "Sabrina Ellhof",
