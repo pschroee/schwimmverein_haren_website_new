@@ -6,5 +6,4 @@ breadcrumb:
     href: /breitensport/
   - title: Teenygruppe
 ---
-
-Das ist eine Baustelle!
+Wird momentan nicht angeboten !
