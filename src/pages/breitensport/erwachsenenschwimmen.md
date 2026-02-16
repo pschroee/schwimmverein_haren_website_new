@@ -6,5 +6,4 @@ breadcrumb:
     href: /breitensport/
   - title: Erwachsenenschwimmen
 ---
-
-Das ist eine Baustelle!
+Wird momentan nicht angeboten !
