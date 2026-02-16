@@ -6,6 +6,8 @@ breadcrumb:
     href: /breitensport/
   - title: Aquafitness
 ---
+## **A﻿us gegebenen Anlass kann es nicht angeboten werden!** 
+
 Sport mit Spaß und flotten Rhythmen - Aquafitness
 (Gründung der Gruppe: 1999)
 
