@@ -26,8 +26,12 @@ function SignatureModal({ isOpen, onClose, onConfirm, title, initialData }: Prop
   }
 
   function handleConfirm() {
-    if (!padRef.current || padRef.current.isEmpty()) return
-    onConfirm(padRef.current.toDataURL(), padRef.current.toData())
+    if (!padRef.current) return
+    if (padRef.current.isEmpty()) {
+      onConfirm("", [])
+    } else {
+      onConfirm(padRef.current.toDataURL(), padRef.current.toData())
+    }
   }
 
   if (!isOpen) return null
