@@ -483,7 +483,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             {getValues("signature_membership") ? (
               <div className="w-full max-w-2xl flex flex-col items-center">
                 <img
-                  src={`data:image/svg+xml;base64,${btoa(getValues("signature_membership"))}`}
+                  src={getValues("signature_membership")}
                   alt="Unterschrift Mitgliedschaft"
                   className="border border-gray-300 rounded bg-white w-full max-w-2xl"
                 />
@@ -600,7 +600,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             {getValues("signature_sepa") ? (
               <div className="w-full max-w-2xl flex flex-col items-center">
                 <img
-                  src={`data:image/svg+xml;base64,${btoa(getValues("signature_sepa"))}`}
+                  src={getValues("signature_sepa")}
                   alt="Unterschrift SEPA"
                   className="border border-gray-300 rounded bg-white w-full max-w-2xl"
                 />

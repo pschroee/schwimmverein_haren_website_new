@@ -8,15 +8,15 @@ export type StrokeData = Point[][]
 export type SignatureCanvasHandle = {
   clear: () => void
   isEmpty: () => boolean
-  toSVG: () => string
+  toDataURL: () => string
   toData: () => StrokeData
 }
 
-const EXPORT_WIDTH = 1200
-const EXPORT_HEIGHT = 400
+const EXPORT_WIDTH = 600
+const EXPORT_HEIGHT = 200
 const MIN_WIDTH = 0.8
 const MAX_WIDTH = 3.5
-const LINE_COLOR = "#000"
+const LINE_COLOR = "#003399"
 const SMOOTHING = 0.4
 
 function getLineWidth(pressure: number): number {
@@ -145,29 +145,18 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       toData() {
         return strokesRef.current.map(stroke => stroke.map(p => ({ ...p })))
       },
-      toSVG() {
+      toDataURL() {
         const w = EXPORT_WIDTH
         const h = EXPORT_HEIGHT
         const scale = w / 600
-        const elements: string[] = []
-
-        for (const stroke of strokesRef.current) {
-          if (stroke.length === 0) continue
-          if (stroke.length === 1) {
-            const pt = stroke[0]
-            const r = getLineWidth(pt.p) * scale
-            elements.push(`<circle cx="${(pt.x * w).toFixed(2)}" cy="${(pt.y * h).toFixed(2)}" r="${r.toFixed(2)}" fill="${LINE_COLOR}"/>`)
-            continue
-          }
-          for (let i = 1; i < stroke.length; i++) {
-            const from = stroke[i - 1]
-            const to = stroke[i]
-            const sw = getLineWidth(to.p) * scale
-            elements.push(`<line x1="${(from.x * w).toFixed(2)}" y1="${(from.y * h).toFixed(2)}" x2="${(to.x * w).toFixed(2)}" y2="${(to.y * h).toFixed(2)}" stroke="${LINE_COLOR}" stroke-width="${sw.toFixed(2)}" stroke-linecap="round"/>`)
-          }
-        }
-
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="white"/>${elements.join("")}</svg>`
+        const offscreen = document.createElement("canvas")
+        offscreen.width = w
+        offscreen.height = h
+        const ctx = offscreen.getContext("2d")!
+        ctx.fillStyle = "#fff"
+        ctx.fillRect(0, 0, w, h)
+        drawAllStrokes(ctx, w, h, strokesRef.current, scale)
+        return offscreen.toDataURL("image/png")
       },
     }), [redraw])
 
