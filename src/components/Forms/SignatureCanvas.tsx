@@ -82,7 +82,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       h: number,
       scale: number,
     ) => {
-      const radius = getLineWidth(point.p) * scale / 2
+      const radius = getLineWidth(point.p) * scale
       ctx.fillStyle = LINE_COLOR
       ctx.beginPath()
       ctx.arc(point.x * w, point.y * h, radius, 0, Math.PI * 2)
