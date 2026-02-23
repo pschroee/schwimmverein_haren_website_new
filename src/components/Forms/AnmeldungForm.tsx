@@ -1,5 +1,4 @@
-import React, { useRef, useEffect, useState } from "react"
-import SignaturePad from "react-signature-pad-wrapper"
+import React, { useEffect, useState } from "react"
 import SignatureModal from "./SignatureModal"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { setErrorMap, z } from "zod"

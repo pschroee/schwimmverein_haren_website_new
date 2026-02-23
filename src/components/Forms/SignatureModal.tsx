@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react"
-import SignaturePad from "react-signature-pad-wrapper"
+import SignatureCanvas, { type SignatureCanvasHandle } from "./SignatureCanvas"
 
 type Props = {
   isOpen: boolean
@@ -9,27 +9,12 @@ type Props = {
 }
 
 function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
-  const padRef = useRef<SignaturePad>(null)
+  const padRef = useRef<SignatureCanvasHandle>(null)
 
   useEffect(() => {
     if (!isOpen) return
-
-    // Prevent body scroll while modal is open
     document.body.style.overflow = "hidden"
-
-    // Prevent iOS magnifying loupe on the canvas
-    const container = document.querySelector(".signature-modal-canvas")
-    const preventDefault = (e: Event) => { e.preventDefault() }
-    if (container) {
-      container.addEventListener("touchstart", preventDefault, { passive: false })
-    }
-
-    return () => {
-      document.body.style.overflow = ""
-      if (container) {
-        container.removeEventListener("touchstart", preventDefault)
-      }
-    }
+    return () => { document.body.style.overflow = "" }
   }, [isOpen])
 
   function handleClear() {
@@ -37,10 +22,8 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
   }
 
   function handleConfirm() {
-    const dataUrl = padRef.current?.toDataURL()
-    if (dataUrl && !padRef.current?.isEmpty()) {
-      onConfirm(dataUrl)
-    }
+    if (!padRef.current || padRef.current.isEmpty()) return
+    onConfirm(padRef.current.toDataURL())
   }
 
   if (!isOpen) return null
@@ -63,14 +46,8 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
 
         <div className="p-4">
           <p className="text-sm text-gray-500 mb-3">{title}</p>
-          <div
-            className="signature-modal-canvas border border-black rounded touch-none select-none"
-            style={{ WebkitTouchCallout: "none", aspectRatio: "3 / 1" }}
-          >
-            <SignaturePad
-              ref={padRef}
-              redrawOnResize={false}
-            />
+          <div className="border border-black rounded" style={{ aspectRatio: "3 / 1" }}>
+            <SignatureCanvas ref={padRef} />
           </div>
         </div>
 
