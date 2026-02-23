@@ -84,6 +84,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     getValues
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
+    mode: "onTouched",
   })
 
   async function lookupBic() {
@@ -191,7 +192,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               type="text"
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="Max"
+              placeholder="Vorname"
             />
             {errors.first_name && <p className="text-red-500 mt-2">{errors.first_name?.message}</p>}
           </div>
@@ -207,7 +208,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               id="last_name"
               type="text"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="Mustermann"
+              placeholder="Nachname"
             />
             {errors.last_name && <p className="text-red-500 mt-2">{errors.last_name?.message}</p>}
           </div>
@@ -263,7 +264,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               type="text"
               id="street"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="Musterstraße 1"
+              placeholder="Straße und Hausnummer"
             />
             {errors.street && <p className="text-red-500 mt-2">{errors.street?.message}</p>}
           </div>
@@ -279,7 +280,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               type="text"
               id="zip"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="49733"
+              placeholder="PLZ"
             />
             { errors.zip && <p className="text-red-500 mt-2">{errors.zip?.message}</p>}
 
@@ -296,7 +297,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               type="text"
               id="city"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="Haren"
+              placeholder="Ort"
             />
             {errors.city && <p className="text-red-500 mt-2">{errors.city?.message}</p>}
           </div>
@@ -314,8 +315,10 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               {...register("telephone")}
               type="tel"
               id="telephone"
+              inputMode="tel"
+              onKeyDown={(e) => { if (/[a-zA-Z]/.test(e.key) && e.key.length === 1) e.preventDefault() }}
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="05932 1234"
+              placeholder="Telefon"
             />
             {errors.telephone && <p className="text-red-500 mt-2">{errors.telephone?.message}</p>}
           </div>
@@ -330,8 +333,10 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               {...register("mobile")}
               type="tel"
               id="mobile"
+              inputMode="tel"
+              onKeyDown={(e) => { if (/[a-zA-Z]/.test(e.key) && e.key.length === 1) e.preventDefault() }}
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="0157 1234"
+              placeholder="Mobil"
             />
             {errors.mobile && <p className="text-red-500 mt-2">{errors.mobile?.message}</p>}
           </div>
@@ -346,7 +351,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               {...register("email")}
               type="email"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="max.mustermann@googlemail.com"
+              placeholder="E-Mail-Adresse"
             />
             {errors.email && <p className="text-red-500 mt-2">{errors.email?.message}</p>}
           </div>
@@ -394,7 +399,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
                       type="text"
                       id={`additional_members.${index}.first_name`}
                       className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                      placeholder="Max"
+                      placeholder="Vorname"
                     />
                     { errors.additional_members?.[index]?.first_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.first_name?.message}</p>}
                   </div>
@@ -410,7 +415,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
                       type="text"
                       id={`additional_members.${index}.last_name`}
                       className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                      placeholder="Mustermann"
+                      placeholder="Nachname"
                     />
                     { errors.additional_members?.[index]?.last_name && <p className="text-red-500 mt-2">{errors.additional_members?.[index]?.last_name?.message}</p>}
                   </div>
@@ -550,7 +555,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               type="text"
               id="IBAN"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="DE02 1203 0000 0000 2020 51"
+              placeholder="IBAN"
             />
             { errors.iban && <p className="text-red-500 mt-2">{errors.iban?.message}</p> }
           </div>
@@ -565,8 +570,9 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               {...register("bic")}
               type="text"
               id="bic"
+              maxLength={11}
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="GENODEF1LTH"
+              placeholder="BIC"
             />
             { errors.bic && <p className="text-red-500 mt-2">{errors.bic?.message}</p> }
           </div>
@@ -582,7 +588,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
               type="text"
               id="account_owner"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="Max Mustermann"
+              placeholder="Kontoinhaber"
             />
             { errors.account_owner && <p className="text-red-500 mt-2">{errors.account_owner?.message}</p> }
           </div>
