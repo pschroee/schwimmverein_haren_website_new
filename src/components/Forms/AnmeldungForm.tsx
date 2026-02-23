@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react"
 import SignatureModal from "./SignatureModal"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { setErrorMap, z } from "zod"
-import { useFieldArray, useForm, type FieldValues, type SubmitHandler } from "react-hook-form"
+import { z } from "zod"
+import { useFieldArray, useForm } from "react-hook-form"
 import iban from "iban"
 import ReactInputMask from "react-input-mask"
 import { format } from "date-fns"
@@ -88,7 +88,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     }
   }
 
-  const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
     name: "additional_members",
   });
