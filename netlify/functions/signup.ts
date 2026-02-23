@@ -93,6 +93,22 @@ const handler: Handler = async (event: HandlerEvent) => {
       };
     }
 
+    // Don't forward server errors to the user
+    if (managerResponse.status >= 500) {
+      console.error(
+        `Manager returned server error (status ${managerResponse.status}):`,
+        JSON.stringify(jsonResult).substring(0, 500)
+      );
+      return {
+        statusCode: 502,
+        body: JSON.stringify({
+          message:
+            "Es ist ein Fehler bei der Verarbeitung aufgetreten. Bitte versuche es später erneut.",
+        }),
+        headers: { "Content-Type": "application/json" },
+      };
+    }
+
     return {
       statusCode: managerResponse.status,
       body: JSON.stringify(jsonResult),
