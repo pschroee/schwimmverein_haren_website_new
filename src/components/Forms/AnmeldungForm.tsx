@@ -512,8 +512,9 @@ function AnmeldungForm({}: Props): React.JSX.Element {
                 redrawOnResize={true}
               />
             </div>
-            <span className="md:col-span-12">
-              Unterschrift (bei Minderjährigen ges. Vertreter) *
+            <span className="md:col-span-12 text-center">
+              Unterschrift *<br />
+              <span className="text-sm text-gray-500">(bei Minderjährigen ges. Vertreter)</span>
             </span>
             { errors.signature_membership && <p className="text-red-500 mt-2">{errors.signature_membership?.message}</p> }
             <button
@@ -618,8 +619,9 @@ function AnmeldungForm({}: Props): React.JSX.Element {
                 redrawOnResize={true}
               />
             </div>
-            <span className="md:col-span-12">
-              Unterschrift (bei Minderjährigen ges. Vertreter) *
+            <span className="md:col-span-12 text-center">
+              Unterschrift *<br />
+              <span className="text-sm text-gray-500">(bei Minderjährigen ges. Vertreter)</span>
             </span>
             { errors.signature_sepa && <p className="text-red-500 mt-2">{errors.signature_sepa?.message}</p> }
             <button
