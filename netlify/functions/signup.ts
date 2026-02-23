@@ -66,6 +66,7 @@ const handler: Handler = async (event: HandlerEvent) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Accept: "application/json",
         "X-API-Key": managerApiKey,
       },
       body: JSON.stringify(formData),
@@ -73,14 +74,40 @@ const handler: Handler = async (event: HandlerEvent) => {
 
     const managerResult = await managerResponse.text();
 
+    // Try to parse as JSON — if it fails, the manager returned HTML (error page)
+    let jsonResult: Record<string, unknown>;
+    try {
+      jsonResult = JSON.parse(managerResult);
+    } catch {
+      console.error(
+        `Manager returned non-JSON (status ${managerResponse.status}):`,
+        managerResult.substring(0, 500)
+      );
+      return {
+        statusCode: 502,
+        body: JSON.stringify({
+          message:
+            "Es ist ein Fehler bei der Verarbeitung aufgetreten. Bitte versuche es später erneut.",
+        }),
+        headers: { "Content-Type": "application/json" },
+      };
+    }
+
     return {
       statusCode: managerResponse.status,
-      body: managerResult,
+      body: JSON.stringify(jsonResult),
       headers: { "Content-Type": "application/json" },
     };
   } catch (error) {
     console.error("Manager API error:", error);
-    return { statusCode: 502, body: "Fehler bei der Weiterleitung" };
+    return {
+      statusCode: 502,
+      body: JSON.stringify({
+        message:
+          "Der Server ist derzeit nicht erreichbar. Bitte versuche es später erneut.",
+      }),
+      headers: { "Content-Type": "application/json" },
+    };
   }
 };
 
