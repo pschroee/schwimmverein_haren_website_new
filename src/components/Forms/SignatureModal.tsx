@@ -65,11 +65,10 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
           <p className="text-sm text-gray-500 mb-3">{title}</p>
           <div
             className="signature-modal-canvas border border-black rounded touch-none select-none"
-            style={{ WebkitTouchCallout: "none" }}
+            style={{ WebkitTouchCallout: "none", aspectRatio: "3 / 1" }}
           >
             <SignaturePad
               ref={padRef}
-              height={250}
               redrawOnResize={false}
             />
           </div>
