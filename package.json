@@ -3,8 +3,9 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
+    "dev": "netlify dev",
+    "dev:astro": "astro dev",
+    "start": "netlify dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro"
@@ -14,6 +15,7 @@
     "@astrojs/react": "^4.4.2",
     "@astrojs/tailwind": "^6.0.2",
     "@hookform/resolvers": "^3.9.1",
+    "@netlify/functions": "^5.1.2",
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
     "astro": "^5.16.9",
@@ -34,9 +36,11 @@
   },
   "devDependencies": {
     "@types/iban": "^0.0.35",
+    "@types/node": "^25.3.0",
     "@types/react-input-mask": "^3.0.6",
     "@types/react-signature-canvas": "^1.0.6",
     "@types/uuid": "^9.0.7",
-    "flowbite-typography": "^1.0.3"
+    "flowbite-typography": "^1.0.3",
+    "netlify-cli": "^23.15.1"
   }
 }

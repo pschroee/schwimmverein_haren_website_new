@@ -14,8 +14,19 @@ const zipRegex = /^\d{5}$/
 const bicRegex = /^([A-Z]{6}[A-Z2-9][A-NP-Z1-9])(X{3}|[A-WY-Z0-9][A-Z0-9]{2})?$/
 const minOneCharacterMessage = "Bitte gib mindestens ein Zeichen ein"
 
+declare global {
+  interface Window {
+    grecaptcha: {
+      ready: (cb: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
+
+const RECAPTCHA_SITE_KEY = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+
 const schema = z.object({
-  bot_field: z.string().refine(data => !data, {message: "Dieses Feld muss leer sein"}),
+  website: z.string().refine(data => !data, {message: "Dieses Feld muss leer sein"}),
   first_name: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   last_name: z.string().min(1,{message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
   gender: z.enum(["m", "w", "d"], {message: "Bitte wähle ein Geschlecht aus"}),
@@ -80,15 +91,23 @@ function AnmeldungForm({}: Props): React.JSX.Element {
   });
 
   const onSubmit = async (data: IFormInput) => {
-    console.log(data)
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      const request = await fetch(import.meta.env.PUBLIC_MANAGER_SIGNUP_URL, {
+      // Get reCAPTCHA token
+      const recaptchaToken = await new Promise<string>((resolve, reject) => {
+        window.grecaptcha.ready(() => {
+          window.grecaptcha
+            .execute(RECAPTCHA_SITE_KEY, { action: "signup" })
+            .then(resolve)
+            .catch(reject)
+        })
+      })
+
+      const request = await fetch("/.netlify/functions/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify({ ...data, recaptcha_token: recaptchaToken })
       })
       if (!request.ok) {
         setError("root", {message: await request.text()})
@@ -101,12 +120,19 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     } catch(e: unknown) {
       if (e instanceof Error) {
         setError("root", {message: e.message})
-        e.message
       }
     }
   }
 
   useEffect(() => {
+    // Load reCAPTCHA v3 script
+    if (!document.querySelector(`script[src*="recaptcha"]`)) {
+      const script = document.createElement("script")
+      script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`
+      script.async = true
+      document.head.appendChild(script)
+    }
+
     if (signatureRef.current) {
       signatureRef.current.instance.addEventListener("afterUpdateStroke", () => {
         const dataUrl = signatureRef.current?.toDataURL()
@@ -154,10 +180,10 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         <h2 className="text-lg font-bold mb-2">Persönliche Daten</h2>
         <div className="grid gap-6 mb-6 md:grid-cols-12">
           <div className="md:col-span-6">
-            <label className="hidden">
-              Fülle dieses Feld nicht aus, wenn du ein Mensch bist:{" "}
-              <input {...register("bot_field")} />
-            </label>
+            <div style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+              <label htmlFor="website">Website</label>
+              <input {...register("website")} id="website" tabIndex={-1} autoComplete="off" />
+            </div>
             <label
               htmlFor="first_name"
               className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
