@@ -528,7 +528,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             14 DSGVO habe ich gelesen und zur Kenntnis genommen.
           </p>
           <div className="md:col-span-12 flex flex-col items-center">
-            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none">
+            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none select-none" style={{ WebkitTouchCallout: "none" }}>
               <SignaturePad
                 ref={signatureRef}
                 height={200}
@@ -635,7 +635,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             vereinbarten Bedingungen.
           </div>
           <div className="md:col-span-12 flex flex-col items-center">
-            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none">
+            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none select-none" style={{ WebkitTouchCallout: "none" }}>
               <SignaturePad
                 ref={signatureSepaRef}
                 height={200}
