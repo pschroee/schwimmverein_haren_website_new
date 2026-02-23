@@ -1,6 +1,6 @@
 import React, { useRef, useCallback, useEffect, useImperativeHandle, forwardRef } from "react"
 
-type Point = { x: number; y: number }
+type Point = { x: number; y: number; p: number }
 type Stroke = Point[]
 
 export type StrokeData = Point[][]
@@ -14,8 +14,22 @@ export type SignatureCanvasHandle = {
 
 const EXPORT_WIDTH = 1200
 const EXPORT_HEIGHT = 400
-const LINE_WIDTH = 2
+const MIN_WIDTH = 0.8
+const MAX_WIDTH = 3.5
 const LINE_COLOR = "#000"
+const SMOOTHING = 0.4
+
+function getLineWidth(pressure: number): number {
+  return MIN_WIDTH + pressure * (MAX_WIDTH - MIN_WIDTH)
+}
+
+function velocityToPressure(prev: Point, curr: Point): number {
+  const dx = curr.x - prev.x
+  const dy = curr.y - prev.y
+  const distance = Math.sqrt(dx * dx + dy * dy)
+  // Small distance = slow = high pressure, large distance = fast = low pressure
+  return Math.max(0.15, Math.min(1, 1 - distance * 8))
+}
 
 type Props = {
   onStrokeEnd?: () => void
@@ -28,7 +42,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
     const strokesRef = useRef<Stroke[]>([])
     const currentStrokeRef = useRef<Point[]>([])
     const isDrawingRef = useRef(false)
-    const dprRef = useRef(window.devicePixelRatio || 1)
+    const smoothPressureRef = useRef(0.5)
 
     const setupCanvas = useCallback(() => {
       const canvas = canvasRef.current
@@ -37,27 +51,44 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       if (!ctx) return
       const rect = canvas.getBoundingClientRect()
       const dpr = window.devicePixelRatio || 1
-      dprRef.current = dpr
       canvas.width = rect.width * dpr
       canvas.height = rect.height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.strokeStyle = LINE_COLOR
-      ctx.lineWidth = LINE_WIDTH
-      ctx.lineCap = "round"
-      ctx.lineJoin = "round"
     }, [])
 
-    const drawAllStrokes = useCallback((ctx: CanvasRenderingContext2D, w: number, h: number, strokes: Stroke[]) => {
+    const drawSegment = useCallback((
+      ctx: CanvasRenderingContext2D,
+      from: Point,
+      to: Point,
+      w: number,
+      h: number,
+      scale: number,
+    ) => {
+      const width = getLineWidth(to.p) * scale
+      ctx.strokeStyle = LINE_COLOR
+      ctx.lineWidth = width
+      ctx.lineCap = "round"
+      ctx.lineJoin = "round"
+      ctx.beginPath()
+      ctx.moveTo(from.x * w, from.y * h)
+      ctx.lineTo(to.x * w, to.y * h)
+      ctx.stroke()
+    }, [])
+
+    const drawAllStrokes = useCallback((
+      ctx: CanvasRenderingContext2D,
+      w: number,
+      h: number,
+      strokes: Stroke[],
+      scale: number,
+    ) => {
       for (const stroke of strokes) {
         if (stroke.length < 2) continue
-        ctx.beginPath()
-        ctx.moveTo(stroke[0].x * w, stroke[0].y * h)
         for (let i = 1; i < stroke.length; i++) {
-          ctx.lineTo(stroke[i].x * w, stroke[i].y * h)
+          drawSegment(ctx, stroke[i - 1], stroke[i], w, h, scale)
         }
-        ctx.stroke()
       }
-    }, [])
+    }, [drawSegment])
 
     const redraw = useCallback(() => {
       const canvas = canvasRef.current
@@ -67,7 +98,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       setupCanvas()
       const rect = canvas.getBoundingClientRect()
       ctx.clearRect(0, 0, rect.width, rect.height)
-      drawAllStrokes(ctx, rect.width, rect.height, strokesRef.current)
+      drawAllStrokes(ctx, rect.width, rect.height, strokesRef.current, 1)
     }, [setupCanvas, drawAllStrokes])
 
     // Load initial data and set up resize observer
@@ -75,7 +106,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       const canvas = canvasRef.current
       if (!canvas) return
       if (initialData && initialData.length > 0) {
-        strokesRef.current = initialData.map(stroke => [...stroke])
+        strokesRef.current = initialData.map(stroke => stroke.map(p => ({ ...p })))
       }
       setupCanvas()
       redraw()
@@ -94,7 +125,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
         return strokesRef.current.length === 0
       },
       toData() {
-        return strokesRef.current.map(stroke => [...stroke])
+        return strokesRef.current.map(stroke => stroke.map(p => ({ ...p })))
       },
       toDataURL(width = EXPORT_WIDTH, height = EXPORT_HEIGHT) {
         const offscreen = document.createElement("canvas")
@@ -103,28 +134,41 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
         const ctx = offscreen.getContext("2d")!
         ctx.fillStyle = "#fff"
         ctx.fillRect(0, 0, width, height)
-        ctx.strokeStyle = LINE_COLOR
-        ctx.lineWidth = LINE_WIDTH * (width / 600)
-        ctx.lineCap = "round"
-        ctx.lineJoin = "round"
-        drawAllStrokes(ctx, width, height, strokesRef.current)
+        const scale = width / 600
+        drawAllStrokes(ctx, width, height, strokesRef.current, scale)
         return offscreen.toDataURL()
       },
     }), [redraw, drawAllStrokes])
 
-    const getPoint = useCallback((e: React.PointerEvent): Point => {
+    const getPoint = useCallback((e: React.PointerEvent, prev?: Point): Point => {
       const canvas = canvasRef.current!
       const rect = canvas.getBoundingClientRect()
-      return {
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top) / rect.height,
+      const x = (e.clientX - rect.left) / rect.width
+      const y = (e.clientY - rect.top) / rect.height
+
+      // Use real pressure from stylus, otherwise simulate from velocity
+      let pressure: number
+      const hasRealPressure = e.pointerType === "pen" && e.pressure > 0 && e.pressure < 1
+      if (hasRealPressure) {
+        pressure = e.pressure
+      } else if (prev) {
+        pressure = velocityToPressure(prev, { x, y, p: 0 })
+      } else {
+        pressure = 0.5
       }
+
+      // Smooth pressure to avoid abrupt width changes
+      smoothPressureRef.current = smoothPressureRef.current * SMOOTHING + pressure * (1 - SMOOTHING)
+
+      return { x, y, p: smoothPressureRef.current }
     }, [])
 
     const handlePointerDown = useCallback((e: React.PointerEvent) => {
       e.preventDefault()
       isDrawingRef.current = true
-      currentStrokeRef.current = [getPoint(e)]
+      smoothPressureRef.current = 0.5
+      const point = getPoint(e)
+      currentStrokeRef.current = [point]
       canvasRef.current?.setPointerCapture(e.pointerId)
     }, [getPoint])
 
@@ -135,23 +179,20 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       const ctx = canvas.getContext("2d")
       if (!ctx) return
 
-      const point = getPoint(e)
       const prev = currentStrokeRef.current[currentStrokeRef.current.length - 1]
+      const point = getPoint(e, prev)
       currentStrokeRef.current.push(point)
 
-      // Draw just the new segment (incremental, fast)
+      // Draw just the new segment (incremental)
       const rect = canvas.getBoundingClientRect()
-      ctx.beginPath()
-      ctx.moveTo(prev.x * rect.width, prev.y * rect.height)
-      ctx.lineTo(point.x * rect.width, point.y * rect.height)
-      ctx.stroke()
-    }, [getPoint])
+      drawSegment(ctx, prev, point, rect.width, rect.height, 1)
+    }, [getPoint, drawSegment])
 
     const handlePointerUp = useCallback(() => {
       if (!isDrawingRef.current) return
       isDrawingRef.current = false
       if (currentStrokeRef.current.length > 1) {
-        strokesRef.current.push([...currentStrokeRef.current])
+        strokesRef.current.push(currentStrokeRef.current.map(p => ({ ...p })))
       }
       currentStrokeRef.current = []
       onStrokeEnd?.()
