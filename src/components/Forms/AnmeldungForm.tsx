@@ -79,10 +79,27 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     handleSubmit,
     formState: { errors, isSubmitting },
     setValue,
-    setError
+    setError,
+    getValues
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
   })
+
+  async function lookupBic() {
+    const rawIban = (getValues("iban") || "").replaceAll(" ", "")
+    if (!iban.isValid(rawIban)) return
+    try {
+      const response = await fetch(`https://openiban.com/validate/${rawIban}?getBIC=true`)
+      if (response.ok) {
+        const data = await response.json()
+        if (data?.bankData?.bic) {
+          setValue("bic", data.bankData.bic, { shouldValidate: true })
+        }
+      }
+    } catch {
+      // BIC muss manuell eingegeben werden
+    }
+  }
 
   const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
     control,
@@ -528,7 +545,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
                 }
               }}
               // input options
-              {...register("iban")}
+              {...register("iban", { onBlur: lookupBic })}
               type="text"
               id="IBAN"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
