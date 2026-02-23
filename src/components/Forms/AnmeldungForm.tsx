@@ -1,5 +1,6 @@
-import React, { useRef, useEffect } from "react"
+import React, { useRef, useEffect, useState } from "react"
 import SignaturePad from "react-signature-pad-wrapper"
+import SignatureModal from "./SignatureModal"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { setErrorMap, z } from "zod"
 import { useFieldArray, useForm, type FieldValues, type SubmitHandler } from "react-hook-form"
@@ -55,22 +56,7 @@ const schema = z.object({
 type Props = {}
 
 function AnmeldungForm({}: Props): React.JSX.Element {
-  const signatureRef = useRef<SignaturePad>(null)
-  const signatureSepaRef = useRef<SignaturePad>(null)
-
-  function resetSignature() {
-    if (signatureRef.current) {
-      signatureRef.current.clear()
-      setValue("signature_membership", "", {shouldValidate: true})
-    }
-  }
-
-  function resetSignatureSepa() {
-    if (signatureSepaRef.current) {
-      signatureSepaRef.current.clear()
-      setValue("signature_sepa", "", {shouldValidate: true})
-    }
-  }
+  const [signatureModal, setSignatureModal] = useState<"membership" | "sepa" | null>(null)
 
   type IFormInput = z.infer<typeof schema>;
 
@@ -151,52 +137,6 @@ function AnmeldungForm({}: Props): React.JSX.Element {
       script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`
       script.async = true
       document.head.appendChild(script)
-    }
-
-    if (signatureRef.current) {
-      signatureRef.current.instance.addEventListener("afterUpdateStroke", () => {
-        const dataUrl = signatureRef.current?.toDataURL()
-        if (dataUrl) {
-          setValue("signature_membership", dataUrl, {shouldValidate: true})
-        }
-      })
-    }
-    if (signatureSepaRef.current) {
-      signatureSepaRef.current.instance.addEventListener("afterUpdateStroke", () => {
-        const dataUrl = signatureSepaRef.current?.toDataURL()
-        if (dataUrl) {
-          setValue("signature_sepa", dataUrl, {shouldValidate: true})
-        }
-      })
-    }
-
-    // Prevent iOS magnifying loupe and text selection while drawing on signature pads.
-    // preventDefault() on touchstart stops the browser from interpreting the touch as
-    // text selection, which triggers the loupe. The signature pad library still works
-    // because it uses its own JS event handlers on the canvas.
-    const signatureContainers = document.querySelectorAll(".signature-pad-container")
-    const preventDefaultTouch = (e: Event) => { e.preventDefault() }
-    const disableSelection = () => {
-      document.body.style.userSelect = "none"
-      document.body.style.webkitUserSelect = "none"
-    }
-    const enableSelection = () => {
-      document.body.style.userSelect = ""
-      document.body.style.webkitUserSelect = ""
-    }
-    signatureContainers.forEach((container) => {
-      container.addEventListener("touchstart", preventDefaultTouch, { passive: false })
-      container.addEventListener("touchstart", disableSelection)
-      container.addEventListener("touchend", enableSelection)
-      container.addEventListener("touchcancel", enableSelection)
-    })
-    return () => {
-      signatureContainers.forEach((container) => {
-        container.removeEventListener("touchstart", preventDefaultTouch)
-        container.removeEventListener("touchstart", disableSelection)
-        container.removeEventListener("touchend", enableSelection)
-        container.removeEventListener("touchcancel", enableSelection)
-      })
     }
   }, [])
 
@@ -534,25 +474,35 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             14 DSGVO habe ich gelesen und zur Kenntnis genommen.
           </p>
           <div className="md:col-span-12 flex flex-col items-center">
-            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none select-none" style={{ WebkitTouchCallout: "none" }}>
-              <SignaturePad
-                ref={signatureRef}
-                height={200}
-                redrawOnResize={true}
-              />
-            </div>
-            <span className="md:col-span-12 text-center">
+            <span className="mb-2 text-center">
               Unterschrift *<br />
               <span className="text-sm text-gray-500">(bei Minderjährigen ges. Vertreter)</span>
             </span>
+            {getValues("signature_membership") ? (
+              <div className="w-full max-w-2xl flex flex-col items-center">
+                <img
+                  src={getValues("signature_membership")}
+                  alt="Unterschrift Mitgliedschaft"
+                  className="border border-gray-300 rounded bg-white w-full max-w-2xl"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSignatureModal("membership")}
+                  className="mt-3 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5"
+                >
+                  Neu unterschreiben
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSignatureModal("membership")}
+                className="w-full max-w-2xl border-2 border-dashed border-gray-400 rounded-lg py-10 text-gray-500 hover:border-blue-500 hover:text-blue-500 transition-colors"
+              >
+                Hier tippen zum Unterschreiben
+              </button>
+            )}
             { errors.signature_membership && <p className="text-red-500 mt-2">{errors.signature_membership?.message}</p> }
-            <button
-              type="button"
-              onClick={resetSignature}
-              className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
-            >
-              Unterschrift zurücksetzen
-            </button>
           </div>
         </div>
         <h2 className="text-lg font-bold mb-2 mt-10">
@@ -641,25 +591,35 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             vereinbarten Bedingungen.
           </div>
           <div className="md:col-span-12 flex flex-col items-center">
-            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none select-none" style={{ WebkitTouchCallout: "none" }}>
-              <SignaturePad
-                ref={signatureSepaRef}
-                height={200}
-                redrawOnResize={true}
-              />
-            </div>
-            <span className="md:col-span-12 text-center">
+            <span className="mb-2 text-center">
               Unterschrift *<br />
               <span className="text-sm text-gray-500">(bei Minderjährigen ges. Vertreter)</span>
             </span>
+            {getValues("signature_sepa") ? (
+              <div className="w-full max-w-2xl flex flex-col items-center">
+                <img
+                  src={getValues("signature_sepa")}
+                  alt="Unterschrift SEPA"
+                  className="border border-gray-300 rounded bg-white w-full max-w-2xl"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSignatureModal("sepa")}
+                  className="mt-3 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5"
+                >
+                  Neu unterschreiben
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setSignatureModal("sepa")}
+                className="w-full max-w-2xl border-2 border-dashed border-gray-400 rounded-lg py-10 text-gray-500 hover:border-blue-500 hover:text-blue-500 transition-colors"
+              >
+                Hier tippen zum Unterschreiben
+              </button>
+            )}
             { errors.signature_sepa && <p className="text-red-500 mt-2">{errors.signature_sepa?.message}</p> }
-            <button
-              type="button"
-              onClick={resetSignatureSepa}
-              className="mt-4 text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700"
-            >
-              Unterschrift zurücksetzen
-            </button>
           </div>
         </div>
         <div className="mb-6">
@@ -716,6 +676,25 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         </button>
         { errors.root && <p className="text-red-500 mt-2">{errors.root?.message}</p> }
       </form>
+
+      <SignatureModal
+        isOpen={signatureModal === "membership"}
+        title="Unterschrift Mitgliedsantrag"
+        onClose={() => setSignatureModal(null)}
+        onConfirm={(dataUrl) => {
+          setValue("signature_membership", dataUrl, { shouldValidate: true })
+          setSignatureModal(null)
+        }}
+      />
+      <SignatureModal
+        isOpen={signatureModal === "sepa"}
+        title="Unterschrift SEPA-Lastschriftmandat"
+        onClose={() => setSignatureModal(null)}
+        onConfirm={(dataUrl) => {
+          setValue("signature_sepa", dataUrl, { shouldValidate: true })
+          setSignatureModal(null)
+        }}
+      />
     </div>
   )
 }
