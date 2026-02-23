@@ -12,8 +12,8 @@ export type SignatureCanvasHandle = {
   toData: () => StrokeData
 }
 
-const EXPORT_WIDTH = 600
-const EXPORT_HEIGHT = 200
+const EXPORT_WIDTH = 1200
+const EXPORT_HEIGHT = 400
 const LINE_WIDTH = 2
 const LINE_COLOR = "#000"
 
@@ -104,7 +104,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
         ctx.fillStyle = "#fff"
         ctx.fillRect(0, 0, width, height)
         ctx.strokeStyle = LINE_COLOR
-        ctx.lineWidth = LINE_WIDTH
+        ctx.lineWidth = LINE_WIDTH * (width / 600)
         ctx.lineCap = "round"
         ctx.lineJoin = "round"
         drawAllStrokes(ctx, width, height, strokesRef.current)
