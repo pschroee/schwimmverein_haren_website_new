@@ -1,0 +1,45 @@
+---
+import Heading1 from "../../../../components/Base/heading1.astro"
+import Layout from "../../../../layouts/Layout.astro"
+---
+
+<Layout
+  title="Anmeldung erfolgreich"
+  breadcrumb={[
+    { title: "Über uns", href: "/ueber-uns/" },
+    { title: "Mitgliedschaft", href: "/ueber-uns/mitgliedschaft" },
+    { title: "Online Anmeldung", href: "/ueber-uns/mitgliedschaft/online-anmeldung/" },
+    { title: "Erfolgreich" },
+  ]}
+>
+  <div class="max-w-screen-lg mx-auto">
+    <div class="flex flex-col items-center justify-center py-16 px-4 text-center">
+      <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke="currentColor"
+          class="h-10 w-10 text-green-600"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+        </svg>
+      </div>
+
+      <Heading1 class="mb-4">Anmeldung erfolgreich!</Heading1>
+
+      <p class="mb-8 max-w-lg text-lg text-gray-600">
+        Dein Anmeldeformular wurde erfolgreich abgeschickt. Die Anmeldung wird
+        zeitnah bearbeitet und du bekommst dann eine Bestätigungs-E-Mail.
+      </p>
+
+      <a
+        href="/"
+        class="inline-flex items-center text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5"
+      >
+        Zur Startseite
+      </a>
+    </div>
+  </div>
+</Layout>

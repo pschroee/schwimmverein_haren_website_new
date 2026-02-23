@@ -1,0 +1,20 @@
+---
+import Heading1 from "../../../../components/Base/heading1.astro"
+import Layout from "../../../../layouts/Layout.astro"
+import AnmeldungForm from "../../../../components/Forms/AnmeldungForm"
+---
+
+<Layout
+  title="Online Anmeldung"
+  breadcrumb={[
+    { title: "Über uns", href: "/ueber-uns/" },
+    { title: "Mitgliedschaft", href: "/ueber-uns/mitgliedschaft" },
+    { title: "Online Anmeldung" },
+  ]}
+>
+  <div class="max-w-screen-lg mx-auto">
+    <Heading1 class="col-span-2 mb-6">Online Anmeldung</Heading1>
+
+    <AnmeldungForm client:only />
+  </div>
+</Layout>

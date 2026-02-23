@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react"
+import React, { useRef, useEffect } from "react"
 import SignaturePad from "react-signature-pad-wrapper"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { setErrorMap, z } from "zod"
@@ -79,8 +79,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     handleSubmit,
     formState: { errors, isSubmitting },
     setValue,
-    setError,
-    reset
+    setError
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
   })
@@ -110,13 +109,15 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         body: JSON.stringify({ ...data, recaptcha_token: recaptchaToken })
       })
       if (!request.ok) {
-        setError("root", {message: await request.text()})
+        try {
+          const errorData = await request.json()
+          setError("root", {message: errorData.message || "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."})
+        } catch {
+          setError("root", {message: "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."})
+        }
         return
       }
-      reset()
-      window.scrollTo({top: 0, behavior: 'smooth'});
-      setFormSuccess(true)
-      setTimeout(() => setFormSuccess(false), 3000)
+      window.location.href = "/ueber-uns/mitgliedschaft/online-anmeldung/erfolgreich/"
     } catch(e: unknown) {
       if (e instanceof Error) {
         setError("root", {message: e.message})
@@ -151,31 +152,8 @@ function AnmeldungForm({}: Props): React.JSX.Element {
     }
   }, [])
 
-  const [formSuccess, setFormSuccess] = useState(false)
-
   return (
     <div>
-      <div
-        id="form-success"
-        className={(formSuccess ? "flex" : "hidden") + " flex mb-6 p-4 text-sm text-gray-700 bg-gray-100 rounded-lg"}
-        role="alert"
-      >
-        <svg
-          aria-hidden="true"
-          className="flex-shrink-0 inline w-5 h-5 mr-3"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg"
-          ><path
-            fill-rule="evenodd"
-            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-            clip-rule="evenodd"></path>
-        </svg>
-        <span className="sr-only">Anmeldeformular erfolgreich</span>
-        <div>
-          <span className="font-medium">Anmeldeformular erfolgreich abgeschickt! Die Anmeldung wird zeitnah bearbeitet und Sie bekommen dann eine Bestätigungs-E-Mail.</span>
-        </div>
-      </div>
       <form onSubmit={handleSubmit(onSubmit)}>
         <h2 className="text-lg font-bold mb-2">Persönliche Daten</h2>
         <div className="grid gap-6 mb-6 md:grid-cols-12">
