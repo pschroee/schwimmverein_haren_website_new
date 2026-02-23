@@ -75,6 +75,20 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       ctx.stroke()
     }, [])
 
+    const drawDot = useCallback((
+      ctx: CanvasRenderingContext2D,
+      point: Point,
+      w: number,
+      h: number,
+      scale: number,
+    ) => {
+      const radius = getLineWidth(point.p) * scale / 2
+      ctx.fillStyle = LINE_COLOR
+      ctx.beginPath()
+      ctx.arc(point.x * w, point.y * h, radius, 0, Math.PI * 2)
+      ctx.fill()
+    }, [])
+
     const drawAllStrokes = useCallback((
       ctx: CanvasRenderingContext2D,
       w: number,
@@ -83,12 +97,16 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       scale: number,
     ) => {
       for (const stroke of strokes) {
-        if (stroke.length < 2) continue
+        if (stroke.length === 0) continue
+        if (stroke.length === 1) {
+          drawDot(ctx, stroke[0], w, h, scale)
+          continue
+        }
         for (let i = 1; i < stroke.length; i++) {
           drawSegment(ctx, stroke[i - 1], stroke[i], w, h, scale)
         }
       }
-    }, [drawSegment])
+    }, [drawSegment, drawDot])
 
     const redraw = useCallback(() => {
       const canvas = canvasRef.current
@@ -191,12 +209,21 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
     const handlePointerUp = useCallback(() => {
       if (!isDrawingRef.current) return
       isDrawingRef.current = false
-      if (currentStrokeRef.current.length > 1) {
+      if (currentStrokeRef.current.length > 0) {
+        // Draw dot for single-click points
+        if (currentStrokeRef.current.length === 1) {
+          const canvas = canvasRef.current
+          const ctx = canvas?.getContext("2d")
+          if (canvas && ctx) {
+            const rect = canvas.getBoundingClientRect()
+            drawDot(ctx, currentStrokeRef.current[0], rect.width, rect.height, 1)
+          }
+        }
         strokesRef.current.push(currentStrokeRef.current.map(p => ({ ...p })))
       }
       currentStrokeRef.current = []
       onStrokeEnd?.()
-    }, [onStrokeEnd])
+    }, [onStrokeEnd, drawDot])
 
     return (
       <canvas
