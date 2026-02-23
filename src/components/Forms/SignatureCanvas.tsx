@@ -3,10 +3,13 @@ import React, { useRef, useCallback, useEffect, useImperativeHandle, forwardRef 
 type Point = { x: number; y: number }
 type Stroke = Point[]
 
+export type StrokeData = Point[][]
+
 export type SignatureCanvasHandle = {
   clear: () => void
   isEmpty: () => boolean
   toDataURL: (width?: number, height?: number) => string
+  toData: () => StrokeData
 }
 
 const EXPORT_WIDTH = 600
@@ -14,8 +17,13 @@ const EXPORT_HEIGHT = 200
 const LINE_WIDTH = 2
 const LINE_COLOR = "#000"
 
-const SignatureCanvas = forwardRef<SignatureCanvasHandle, { onStrokeEnd?: () => void }>(
-  ({ onStrokeEnd }, ref) => {
+type Props = {
+  onStrokeEnd?: () => void
+  initialData?: StrokeData
+}
+
+const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
+  ({ onStrokeEnd, initialData }, ref) => {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const strokesRef = useRef<Stroke[]>([])
     const currentStrokeRef = useRef<Point[]>([])
@@ -62,11 +70,15 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, { onStrokeEnd?: () => 
       drawAllStrokes(ctx, rect.width, rect.height, strokesRef.current)
     }, [setupCanvas, drawAllStrokes])
 
-    // Resize observer to redraw vectors at new size
+    // Load initial data and set up resize observer
     useEffect(() => {
       const canvas = canvasRef.current
       if (!canvas) return
+      if (initialData && initialData.length > 0) {
+        strokesRef.current = initialData.map(stroke => [...stroke])
+      }
       setupCanvas()
+      redraw()
       const observer = new ResizeObserver(() => redraw())
       observer.observe(canvas)
       return () => observer.disconnect()
@@ -80,6 +92,9 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, { onStrokeEnd?: () => 
       },
       isEmpty() {
         return strokesRef.current.length === 0
+      },
+      toData() {
+        return strokesRef.current.map(stroke => [...stroke])
       },
       toDataURL(width = EXPORT_WIDTH, height = EXPORT_HEIGHT) {
         const offscreen = document.createElement("canvas")

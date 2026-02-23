@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import SignatureModal from "./SignatureModal"
+import type { StrokeData } from "./SignatureCanvas"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { useFieldArray, useForm } from "react-hook-form"
@@ -56,6 +57,8 @@ type Props = {}
 
 function AnmeldungForm({}: Props): React.JSX.Element {
   const [signatureModal, setSignatureModal] = useState<"membership" | "sepa" | null>(null)
+  const membershipStrokesRef = useRef<StrokeData>([])
+  const sepaStrokesRef = useRef<StrokeData>([])
 
   type IFormInput = z.infer<typeof schema>;
 
@@ -679,8 +682,10 @@ function AnmeldungForm({}: Props): React.JSX.Element {
       <SignatureModal
         isOpen={signatureModal === "membership"}
         title="Unterschrift Mitgliedsantrag"
+        initialData={membershipStrokesRef.current}
         onClose={() => setSignatureModal(null)}
-        onConfirm={(dataUrl) => {
+        onConfirm={(dataUrl, strokes) => {
+          membershipStrokesRef.current = strokes
           setValue("signature_membership", dataUrl, { shouldValidate: true })
           setSignatureModal(null)
         }}
@@ -688,8 +693,10 @@ function AnmeldungForm({}: Props): React.JSX.Element {
       <SignatureModal
         isOpen={signatureModal === "sepa"}
         title="Unterschrift SEPA-Lastschriftmandat"
+        initialData={sepaStrokesRef.current}
         onClose={() => setSignatureModal(null)}
-        onConfirm={(dataUrl) => {
+        onConfirm={(dataUrl, strokes) => {
+          sepaStrokesRef.current = strokes
           setValue("signature_sepa", dataUrl, { shouldValidate: true })
           setSignatureModal(null)
         }}

@@ -1,29 +1,33 @@
-import { useRef, useEffect } from "react"
-import SignatureCanvas, { type SignatureCanvasHandle } from "./SignatureCanvas"
+import { useRef, useEffect, useState } from "react"
+import SignatureCanvas, { type SignatureCanvasHandle, type StrokeData } from "./SignatureCanvas"
 
 type Props = {
   isOpen: boolean
   onClose: () => void
-  onConfirm: (dataUrl: string) => void
+  onConfirm: (dataUrl: string, strokes: StrokeData) => void
   title: string
+  initialData?: StrokeData
 }
 
-function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
+function SignatureModal({ isOpen, onClose, onConfirm, title, initialData }: Props) {
   const padRef = useRef<SignatureCanvasHandle>(null)
+  const [hasStrokes, setHasStrokes] = useState(false)
 
   useEffect(() => {
     if (!isOpen) return
     document.body.style.overflow = "hidden"
+    setHasStrokes(!!initialData && initialData.length > 0)
     return () => { document.body.style.overflow = "" }
-  }, [isOpen])
+  }, [isOpen, initialData])
 
   function handleClear() {
     padRef.current?.clear()
+    setHasStrokes(false)
   }
 
   function handleConfirm() {
     if (!padRef.current || padRef.current.isEmpty()) return
-    onConfirm(padRef.current.toDataURL())
+    onConfirm(padRef.current.toDataURL(), padRef.current.toData())
   }
 
   if (!isOpen) return null
@@ -47,7 +51,11 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
         <div className="p-4">
           <p className="text-sm text-gray-500 mb-3">{title}</p>
           <div className="border border-black rounded" style={{ aspectRatio: "3 / 1" }}>
-            <SignatureCanvas ref={padRef} />
+            <SignatureCanvas
+              ref={padRef}
+              initialData={initialData}
+              onStrokeEnd={() => setHasStrokes(true)}
+            />
           </div>
         </div>
 
@@ -55,7 +63,8 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
           <button
             type="button"
             onClick={handleClear}
-            className="text-gray-700 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5"
+            disabled={!hasStrokes}
+            className="text-gray-700 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-gray-200"
           >
             Zurücksetzen
           </button>
