@@ -169,6 +169,29 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         }
       })
     }
+
+    // Prevent text selection on the page while drawing on signature pads
+    const signatureContainers = document.querySelectorAll(".signature-pad-container")
+    const disableSelection = () => {
+      document.body.style.userSelect = "none"
+      document.body.style.webkitUserSelect = "none"
+    }
+    const enableSelection = () => {
+      document.body.style.userSelect = ""
+      document.body.style.webkitUserSelect = ""
+    }
+    signatureContainers.forEach((container) => {
+      container.addEventListener("touchstart", disableSelection, { passive: true })
+      container.addEventListener("touchend", enableSelection)
+      container.addEventListener("touchcancel", enableSelection)
+    })
+    return () => {
+      signatureContainers.forEach((container) => {
+        container.removeEventListener("touchstart", disableSelection)
+        container.removeEventListener("touchend", enableSelection)
+        container.removeEventListener("touchcancel", enableSelection)
+      })
+    }
   }, [])
 
   return (
@@ -504,8 +527,8 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             jederzeit widerrufbar. Die Informationspflichten gemäß Artikel 13 und
             14 DSGVO habe ich gelesen und zur Kenntnis genommen.
           </p>
-          <div className="md:col-span-12 flex flex-col items-center select-none">
-            <div className="w-full border border-black max-w-2xl touch-none">
+          <div className="md:col-span-12 flex flex-col items-center">
+            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none">
               <SignaturePad
                 ref={signatureRef}
                 height={200}
@@ -611,8 +634,8 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut
             vereinbarten Bedingungen.
           </div>
-          <div className="md:col-span-12 flex flex-col items-center select-none">
-            <div className="w-full border border-black max-w-2xl touch-none">
+          <div className="md:col-span-12 flex flex-col items-center">
+            <div className="signature-pad-container w-full border border-black max-w-2xl touch-none">
               <SignaturePad
                 ref={signatureSepaRef}
                 height={200}
