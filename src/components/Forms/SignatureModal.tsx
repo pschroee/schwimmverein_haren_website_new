@@ -30,7 +30,7 @@ function SignatureModal({ isOpen, onClose, onConfirm, title, initialData }: Prop
     if (padRef.current.isEmpty()) {
       onConfirm("", [])
     } else {
-      onConfirm(padRef.current.toDataURL(), padRef.current.toData())
+      onConfirm(padRef.current.toSVG(), padRef.current.toData())
     }
   }
 

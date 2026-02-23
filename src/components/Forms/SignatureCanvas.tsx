@@ -8,7 +8,7 @@ export type StrokeData = Point[][]
 export type SignatureCanvasHandle = {
   clear: () => void
   isEmpty: () => boolean
-  toDataURL: (width?: number, height?: number) => string
+  toSVG: () => string
   toData: () => StrokeData
 }
 
@@ -145,18 +145,31 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       toData() {
         return strokesRef.current.map(stroke => stroke.map(p => ({ ...p })))
       },
-      toDataURL(width = EXPORT_WIDTH, height = EXPORT_HEIGHT) {
-        const offscreen = document.createElement("canvas")
-        offscreen.width = width
-        offscreen.height = height
-        const ctx = offscreen.getContext("2d")!
-        ctx.fillStyle = "#fff"
-        ctx.fillRect(0, 0, width, height)
-        const scale = width / 600
-        drawAllStrokes(ctx, width, height, strokesRef.current, scale)
-        return offscreen.toDataURL()
+      toSVG() {
+        const w = EXPORT_WIDTH
+        const h = EXPORT_HEIGHT
+        const scale = w / 600
+        const elements: string[] = []
+
+        for (const stroke of strokesRef.current) {
+          if (stroke.length === 0) continue
+          if (stroke.length === 1) {
+            const pt = stroke[0]
+            const r = getLineWidth(pt.p) * scale
+            elements.push(`<circle cx="${(pt.x * w).toFixed(2)}" cy="${(pt.y * h).toFixed(2)}" r="${r.toFixed(2)}" fill="${LINE_COLOR}"/>`)
+            continue
+          }
+          for (let i = 1; i < stroke.length; i++) {
+            const from = stroke[i - 1]
+            const to = stroke[i]
+            const sw = getLineWidth(to.p) * scale
+            elements.push(`<line x1="${(from.x * w).toFixed(2)}" y1="${(from.y * h).toFixed(2)}" x2="${(to.x * w).toFixed(2)}" y2="${(to.y * h).toFixed(2)}" stroke="${LINE_COLOR}" stroke-width="${sw.toFixed(2)}" stroke-linecap="round"/>`)
+          }
+        }
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="white"/>${elements.join("")}</svg>`
       },
-    }), [redraw, drawAllStrokes])
+    }), [redraw])
 
     const getPoint = useCallback((e: React.PointerEvent, prev?: Point): Point => {
       const canvas = canvasRef.current!
