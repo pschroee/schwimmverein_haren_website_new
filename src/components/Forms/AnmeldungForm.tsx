@@ -170,8 +170,12 @@ function AnmeldungForm({}: Props): React.JSX.Element {
       })
     }
 
-    // Prevent text selection on the page while drawing on signature pads
+    // Prevent iOS magnifying loupe and text selection while drawing on signature pads.
+    // preventDefault() on touchstart stops the browser from interpreting the touch as
+    // text selection, which triggers the loupe. The signature pad library still works
+    // because it uses its own JS event handlers on the canvas.
     const signatureContainers = document.querySelectorAll(".signature-pad-container")
+    const preventDefaultTouch = (e: Event) => { e.preventDefault() }
     const disableSelection = () => {
       document.body.style.userSelect = "none"
       document.body.style.webkitUserSelect = "none"
@@ -181,12 +185,14 @@ function AnmeldungForm({}: Props): React.JSX.Element {
       document.body.style.webkitUserSelect = ""
     }
     signatureContainers.forEach((container) => {
-      container.addEventListener("touchstart", disableSelection, { passive: true })
+      container.addEventListener("touchstart", preventDefaultTouch, { passive: false })
+      container.addEventListener("touchstart", disableSelection)
       container.addEventListener("touchend", enableSelection)
       container.addEventListener("touchcancel", enableSelection)
     })
     return () => {
       signatureContainers.forEach((container) => {
+        container.removeEventListener("touchstart", preventDefaultTouch)
         container.removeEventListener("touchstart", disableSelection)
         container.removeEventListener("touchend", enableSelection)
         container.removeEventListener("touchcancel", enableSelection)
