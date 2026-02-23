@@ -40,6 +40,7 @@ const schema = z.object({
   iban: z.string().transform(value => value.replaceAll(" ", "")).refine(data => iban.isValid(data), {message: "Bitte gib ein gültige IBAN ein"}),
   bic: z.string().regex(bicRegex, {message: "Bitte gib eine gültige BIC ein"}),
   account_owner: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
+  notes: z.string().max(5000).optional(),
   check_privacy: z.boolean().refine(bool => bool === true, "Bitte stimme der Datenschutzerklärung zu"),
   additional_members: z.object({
     first_name: z.string().min(1, {message: minOneCharacterMessage}).regex(dontStartOrEndWhitespaceRegex, {message: dontStartOrEndWhitespaceRegexMessage}),
@@ -349,6 +350,22 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             />
             {errors.email && <p className="text-red-500 mt-2">{errors.email?.message}</p>}
           </div>
+        </div>
+        <div className="mb-6">
+          <label
+            htmlFor="notes"
+            className="block mb-2 text-md md:text-sm font-medium text-gray-900 dark:text-white"
+          >
+            Anmerkungen
+          </label>
+          <textarea
+            {...register("notes")}
+            id="notes"
+            rows={3}
+            className="bg-gray-50 border border-gray-300 text-gray-900 text-md md:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="z.B. gewünschte Gruppe, besondere Hinweise, ..."
+          />
+          {errors.notes && <p className="text-red-500 mt-2">{errors.notes?.message}</p>}
         </div>
         {fields.length > 0 && (
           <h2 className="text-lg font-bold mb-2">Weitere Mitglieder</h2>
