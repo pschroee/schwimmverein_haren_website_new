@@ -74,7 +74,7 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
           </div>
         </div>
 
-        <div className="flex justify-between p-4 border-t gap-3">
+        <div className="flex flex-col sm:flex-row sm:justify-between p-4 border-t gap-3">
           <button
             type="button"
             onClick={handleClear}
@@ -86,14 +86,14 @@ function SignatureModal({ isOpen, onClose, onConfirm, title }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="text-gray-700 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5"
+              className="flex-1 sm:flex-none text-gray-700 bg-gray-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5"
             >
               Abbrechen
             </button>
             <button
               type="button"
               onClick={handleConfirm}
-              className="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5"
+              className="flex-1 sm:flex-none text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5"
             >
               Übernehmen
             </button>
