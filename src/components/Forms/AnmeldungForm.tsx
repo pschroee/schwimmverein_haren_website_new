@@ -504,8 +504,8 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             jederzeit widerrufbar. Die Informationspflichten gemäß Artikel 13 und
             14 DSGVO habe ich gelesen und zur Kenntnis genommen.
           </p>
-          <div className="md:col-span-12 flex flex-col items-center">
-            <div className="w-full border border-black max-w-2xl touch-none select-none">
+          <div className="md:col-span-12 flex flex-col items-center select-none">
+            <div className="w-full border border-black max-w-2xl touch-none">
               <SignaturePad
                 ref={signatureRef}
                 height={200}
@@ -611,8 +611,8 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut
             vereinbarten Bedingungen.
           </div>
-          <div className="md:col-span-12 flex flex-col items-center">
-            <div className="w-full border border-black max-w-2xl touch-none select-none">
+          <div className="md:col-span-12 flex flex-col items-center select-none">
+            <div className="w-full border border-black max-w-2xl touch-none">
               <SignaturePad
                 ref={signatureSepaRef}
                 height={200}
