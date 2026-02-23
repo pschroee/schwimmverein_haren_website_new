@@ -12,9 +12,9 @@ export type SignatureCanvasHandle = {
   toData: () => StrokeData
 }
 
-const EXPORT_WIDTH = 600
-const EXPORT_HEIGHT = 200
-const MIN_WIDTH = 0.8
+const EXPORT_WIDTH = 1200
+const EXPORT_HEIGHT = 400
+const MIN_WIDTH = 1
 const MAX_WIDTH = 3.5
 const LINE_COLOR = "#003399"
 const SMOOTHING = 0.4
@@ -89,6 +89,56 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       ctx.fill()
     }, [])
 
+    const drawStrokeSmooth = useCallback((
+      ctx: CanvasRenderingContext2D,
+      stroke: Stroke,
+      w: number,
+      h: number,
+      scale: number,
+    ) => {
+      if (stroke.length < 2) return
+      if (stroke.length === 2) {
+        drawSegment(ctx, stroke[0], stroke[1], w, h, scale)
+        return
+      }
+      for (let i = 1; i < stroke.length - 1; i++) {
+        const prev = stroke[i - 1]
+        const curr = stroke[i]
+        const next = stroke[i + 1]
+        const mx = ((curr.x + next.x) / 2) * w
+        const my = ((curr.y + next.y) / 2) * h
+        const lineWidth = getLineWidth(curr.p) * scale
+        ctx.strokeStyle = LINE_COLOR
+        ctx.lineWidth = lineWidth
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+        ctx.beginPath()
+        if (i === 1) {
+          ctx.moveTo(prev.x * w, prev.y * h)
+        } else {
+          const pmx = ((prev.x + curr.x) / 2) * w
+          const pmy = ((prev.y + curr.y) / 2) * h
+          ctx.moveTo(pmx, pmy)
+        }
+        ctx.quadraticCurveTo(curr.x * w, curr.y * h, mx, my)
+        ctx.stroke()
+      }
+      // Last segment
+      const last = stroke[stroke.length - 1]
+      const secondLast = stroke[stroke.length - 2]
+      const lmx = ((secondLast.x + last.x) / 2) * w
+      const lmy = ((secondLast.y + last.y) / 2) * h
+      const lineWidth = getLineWidth(last.p) * scale
+      ctx.strokeStyle = LINE_COLOR
+      ctx.lineWidth = lineWidth
+      ctx.lineCap = "round"
+      ctx.lineJoin = "round"
+      ctx.beginPath()
+      ctx.moveTo(lmx, lmy)
+      ctx.lineTo(last.x * w, last.y * h)
+      ctx.stroke()
+    }, [drawSegment])
+
     const drawAllStrokes = useCallback((
       ctx: CanvasRenderingContext2D,
       w: number,
@@ -102,11 +152,9 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
           drawDot(ctx, stroke[0], w, h, scale)
           continue
         }
-        for (let i = 1; i < stroke.length; i++) {
-          drawSegment(ctx, stroke[i - 1], stroke[i], w, h, scale)
-        }
+        drawStrokeSmooth(ctx, stroke, w, h, scale)
       }
-    }, [drawSegment, drawDot])
+    }, [drawStrokeSmooth, drawDot])
 
     const redraw = useCallback(() => {
       const canvas = canvasRef.current
@@ -203,9 +251,32 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       const point = getPoint(e, prev)
       currentStrokeRef.current.push(point)
 
-      // Draw just the new segment (incremental)
       const rect = canvas.getBoundingClientRect()
-      drawSegment(ctx, prev, point, rect.width, rect.height, 1)
+      const w = rect.width
+      const h = rect.height
+      const stroke = currentStrokeRef.current
+
+      // Use quadratic curve for smooth live drawing (3+ points)
+      if (stroke.length >= 3) {
+        const p0 = stroke[stroke.length - 3]
+        const p1 = prev
+        const p2 = point
+        const mx = ((p1.x + p2.x) / 2) * w
+        const my = ((p1.y + p2.y) / 2) * h
+        const pmx = ((p0.x + p1.x) / 2) * w
+        const pmy = ((p0.y + p1.y) / 2) * h
+        const lineWidth = getLineWidth(p1.p)
+        ctx.strokeStyle = LINE_COLOR
+        ctx.lineWidth = lineWidth
+        ctx.lineCap = "round"
+        ctx.lineJoin = "round"
+        ctx.beginPath()
+        ctx.moveTo(pmx, pmy)
+        ctx.quadraticCurveTo(p1.x * w, p1.y * h, mx, my)
+        ctx.stroke()
+      } else {
+        drawSegment(ctx, prev, point, w, h, 1)
+      }
     }, [getPoint, drawSegment])
 
     const handlePointerUp = useCallback(() => {
