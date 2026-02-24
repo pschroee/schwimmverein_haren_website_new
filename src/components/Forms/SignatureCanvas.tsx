@@ -14,6 +14,7 @@ export type SignatureCanvasHandle = {
 
 const EXPORT_WIDTH = 1200
 const EXPORT_HEIGHT = 400
+const REFERENCE_WIDTH = 600
 const MIN_WIDTH = 1
 const MAX_WIDTH = 3.5
 const LINE_COLOR = "#003399"
@@ -164,7 +165,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       setupCanvas()
       const rect = canvas.getBoundingClientRect()
       ctx.clearRect(0, 0, rect.width, rect.height)
-      drawAllStrokes(ctx, rect.width, rect.height, strokesRef.current, 1)
+      drawAllStrokes(ctx, rect.width, rect.height, strokesRef.current, rect.width / REFERENCE_WIDTH)
     }, [setupCanvas, drawAllStrokes])
 
     // Load initial data and set up resize observer
@@ -264,6 +265,8 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       const h = rect.height
       const stroke = currentStrokeRef.current
 
+      const liveScale = w / REFERENCE_WIDTH
+
       // Use quadratic curve for smooth live drawing (3+ points)
       if (stroke.length >= 3) {
         const p0 = stroke[stroke.length - 3]
@@ -273,7 +276,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
         const my = ((p1.y + p2.y) / 2) * h
         const pmx = ((p0.x + p1.x) / 2) * w
         const pmy = ((p0.y + p1.y) / 2) * h
-        const lineWidth = getLineWidth(p1.p)
+        const lineWidth = getLineWidth(p1.p) * liveScale
         ctx.strokeStyle = LINE_COLOR
         ctx.lineWidth = lineWidth
         ctx.lineCap = "round"
@@ -283,7 +286,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
         ctx.quadraticCurveTo(p1.x * w, p1.y * h, mx, my)
         ctx.stroke()
       } else {
-        drawSegment(ctx, prev, point, w, h, 1)
+        drawSegment(ctx, prev, point, w, h, liveScale)
       }
     }, [getPoint, drawSegment])
 
@@ -299,7 +302,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
           const ctx = canvas?.getContext("2d")
           if (canvas && ctx) {
             const rect = canvas.getBoundingClientRect()
-            drawDot(ctx, currentStrokeRef.current[0], rect.width, rect.height, 1)
+            drawDot(ctx, currentStrokeRef.current[0], rect.width, rect.height, rect.width / REFERENCE_WIDTH)
           }
         }
         strokesRef.current.push(currentStrokeRef.current.map(p => ({ ...p })))
