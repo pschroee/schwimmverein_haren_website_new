@@ -144,6 +144,10 @@ function AnmeldungForm({}: Props): React.JSX.Element {
 
   return (
     <div>
+      <p className="text-sm text-gray-500 mb-6">
+        Weitere Informationen zur Mitgliedschaft findest du auf unserer{" "}
+        <a href="/ueber-uns/mitgliedschaft/" target="_blank" className="text-blue-600 hover:underline">Mitgliedschaftsseite</a>.
+      </p>
       <form onSubmit={handleSubmit(onSubmit)}>
         <h2 className="text-lg font-bold mb-2">Persönliche Daten</h2>
         <div className="grid gap-6 mb-6 md:grid-cols-12">
