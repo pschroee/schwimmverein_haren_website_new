@@ -265,7 +265,7 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       const h = rect.height
       const stroke = currentStrokeRef.current
 
-      const liveScale = Math.sqrt(w / REFERENCE_WIDTH)
+      const liveScale = Math.max(1, w / REFERENCE_WIDTH)
 
       // Use quadratic curve for smooth live drawing (3+ points)
       if (stroke.length >= 3) {
