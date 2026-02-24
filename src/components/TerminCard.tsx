@@ -27,7 +27,7 @@ const TerminCard = ({
       <img
         className="object-cover pl-4 pb-4 sm:pb-0 sm:pl-0 w-20 h-20 sm:w-40 sm:h-40 lg:w-32 lg:h-32 row-start-2 sm:row-span-2 sm:rounded-l-lg"
         src={image}
-        alt=""
+        alt={title}
       />
       <h3 className="col-span-2 sm:col-span-1 px-4 pt-4 mb-1 text-lg md:text-2xl font-bold tracking-tight text-gray-900">
         {title}
@@ -44,7 +44,7 @@ const TerminCard = ({
       <img
         className="object-cover pl-4 pb-4 sm:pb-0 sm:pl-0 w-20 h-20 sm:w-40 sm:h-40 lg:w-32 lg:h-32 row-start-2 sm:row-span-2 sm:rounded-l-lg"
         src={image}
-        alt=""
+        alt={title}
       />
       <h3 className="col-span-2 sm:col-span-1 px-4 pt-4 mb-1 text-lg md:text-2xl font-bold tracking-tight text-gray-900">
         {title}
