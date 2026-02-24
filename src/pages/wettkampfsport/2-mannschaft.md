@@ -15,7 +15,7 @@ Im Training wird dann v.a. Wert auf Schnelligkeit gelegt, d.h. z.B. Wenden werde
 
 ![3 junge Schwimmer auf einer Bahn abgetrennt mit Leinen](/images/uploads/wettkampfsport/2.mannschaft-1_400x492.jpg)
 
-Jedoch darf der Spaß auch nicht zu kurz kommen. Aus diesem Grund dürfen die Kinder regelmäßig mitentscheiden, was geschwommen wird oder ob und wie vereinzelnd Spiele gespielt werden.
+Jedoch darf der Spaß auch nicht zu kurz kommen. Aus diesem Grund dürfen die Kinder regelmäßig mitentscheiden, was geschwommen wird oder ob und wie vereinzelt Spiele gespielt werden.
 Bei den Turnieren schwimmen die kleinen schon bei den ganz Großen mit. Denn mittlerweile gelten die Turniere nicht mehr nur als Spaßturniere, sondern es soll gezielt Leistung gezeigt werden, immer in der Hoffnung, dass einige Bezirks-/Landeszeiten dabei sind, um sich auch in den höheren Klassen zu beweisen.
 Um dies zu erreichen, finden in bestimmten Abständen Trainingslager oder Techniktage statt.
 Einmal im Jahr findet eine Weihnachtsfeier statt. Wie auch alle anderen Gruppen/Schwimmer, sind auch die Kinder der 2. Mannschaft eingeladen, mit in Frühlingscamp zu fahren.

@@ -3,31 +3,45 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
+    "dev": "netlify dev",
+    "dev:astro": "astro dev",
+    "start": "netlify dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.5",
+    "@astrojs/check": "^0.9.6",
     "@astrojs/react": "^4.4.2",
     "@astrojs/tailwind": "^6.0.2",
+    "@hookform/resolvers": "^3.9.1",
+    "@netlify/functions": "^5.1.2",
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
-    "astro": "^5.15.9",
+    "astro": "^5.17.3",
     "date-fns": "^2.30.0",
     "flowbite": "^2.2.0",
+    "iban": "^0.0.14",
     "libphonenumber-js": "^1.10.51",
     "marked": "^11.1.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-hook-form": "^7.54.0",
+    "react-input-mask": "^3.0.0-alpha.2",
+    "react-signature-pad-wrapper": "^4.1.0",
     "tailwindcss": "^3.3.6",
     "typescript": "^5.3.3",
-    "uuid": "^9.0.1"
+    "uuid": "^9.0.1",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@types/iban": "^0.0.35",
+    "@types/node": "^25.3.0",
+    "@types/react-input-mask": "^3.0.6",
+    "@types/react-signature-canvas": "^1.0.6",
     "@types/uuid": "^9.0.7",
-    "flowbite-typography": "^1.0.3"
+    "baseline-browser-mapping": "^2.10.0",
+    "flowbite-typography": "^1.0.3",
+    "netlify-cli": "^23.15.1"
   }
 }

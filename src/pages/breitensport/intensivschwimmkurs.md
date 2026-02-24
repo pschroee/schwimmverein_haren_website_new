@@ -34,13 +34,13 @@ Schwimmen heißt: sich im Wasser fortbewegen ohne unter zu gehen. Sportliche Vor
 ### 2. Unter welchen Voraussetzungen kann mein Kind am Kurs teilnehmen?
 
 Ihr Kind muss schwimmtauglich sein. Im Zweifelsfall bitten wir um Rücksprache mit dem Hausarzt (Herz, Augen, Ohren, Kreislauf, Atemwege).
-Mit ansteckende Infektionen, offene Wunden, Hautkrankheiten, Fieber, Pilzerkrankungen, Durchfall oder Ohrenprobleme darf ihr Kind nicht ins Wasser.
+Mit ansteckenden Infektionen, offenen Wunden, Hautkrankheiten, Fieber, Pilzerkrankungen, Durchfall oder Ohrenproblemen darf Ihr Kind nicht ins Wasser.
 Bitte informieren Sie den Schwimmlehrer bei chronischen Erkrankungen Ihres Kindes.
 
 ### 3. Wie kann ich mein Kind auf den Kurs vorbereiten?
 
-Gewöhnen Sie ihr Kind schon im Vorfeld an das „große“ Schwimmbecken. Angstfreiheit im Wasser ist die beste Voraussetzung für einen Schwimmkurs.
-Bitte weisen Sie ihre Kinder schon im Vorfeld auf folgende Regeln hin:
+Gewöhnen Sie Ihr Kind schon im Vorfeld an das „große“ Schwimmbecken. Angstfreiheit im Wasser ist die beste Voraussetzung für einen Schwimmkurs.
+Bitte weisen Sie Ihre Kinder schon im Vorfeld auf folgende Regeln hin:
 nie mit vollem oder leerem Magen zum Schwimmunterricht kommen
 vor der Kursstunde noch einmal zur Toilette gehen
 im Schwimmbad immer vorsichtig gehen (Rutschgefahr)
@@ -62,7 +62,7 @@ Begleiten Sie Ihr Kind beim Umziehen in der Mädchen/Jungen Sammelumkleide und b
 ### 6. Was muss mein Kind im Wasser beachten?
 
 Nur ins Wasser gehen, wenn es der Schwimmlehrer erlaubt.
-Wenn ihr Kind während der Kursstunde auf die Toilette muss, bitte auf jedem Fall dem Schwimmlehrer Bescheid geben.
+Wenn Ihr Kind während der Kursstunde auf die Toilette muss, bitte auf jeden Fall dem Schwimmlehrer Bescheid geben.
 Immer bei der Gruppe bleiben
 Ihr Kind soll sich auch beim Schwimmlehrer melden, wenn es sich während der Kursstunde Unwohl fühlt.
 
@@ -74,17 +74,17 @@ Ein Sprung vom Beckenrand
 25 Meter Schwimmen (1 Bahn im Sportbecken) ohne sich am Beckenrand festzuhalten
 Herauftauchen eines Ringes aus schultertiefem Wassers
 Nicht jedes Kind, dass den Intensivschwimmkurs macht, schafft das Seepferdchen auf Anhieb. Ohne Vorerfahrung ist es nur schwer machbar, nach 10-12 Kurseinheiten eine so lange Strecke am Stück zu schwimmen. Auch nach dem Kurs ist es wichtig, dass Sie weiterhin mit Ihrem Kind üben. Denn: Übung macht bekanntlich den Meister!
-Ziel des Kurses ist es, das Ihr Kind im Wasser sicherer wird, sich über Wasser halten kann und Tauchen und Springen kann.
+Ziel des Kurses ist es, dass Ihr Kind im Wasser sicherer wird, sich über Wasser halten kann und Tauchen und Springen kann.
 Beobachten Sie Ihr Kind auch weiterhin im Wasser, damit Ihr Kind unbeschadet bleibt!
 
 ### 8. Weitere Hinweise
 
-Erwarten Sie nicht zu viel von ihrem Kind, Schwimmen lernen braucht Zeit. Jedes Kind lernt individuell. Lassen Sie Ihrem Kind Zeit und setzen sie es nicht zu sehr unter Druck.
+Erwarten Sie nicht zu viel von Ihrem Kind, Schwimmen lernen braucht Zeit. Jedes Kind lernt individuell. Lassen Sie Ihrem Kind Zeit und setzen Sie es nicht zu sehr unter Druck.
 Kinder lernen genau wie Erwachsene in Schüben.
 Zeigen Sie keine Enttäuschung, wenn Ihr Kind etwas nicht gelingt. Machen Sie ihm Mut.
 Werden Sie nicht ungeduldig, wenn der Schwimmlehrer Übungen öfter wiederholt. Wiederholungen sind für den Lernprozess unbedingt notwendig.
 Die Konzentrationsfähigkeit von Kindern ist leicht beeinflussbar.
-Erwarten Sie bitte nicht, dass ihr Kind nach Abschluss des Kurses ein Dauerschwimmer ist und alle Feinheiten der gelernten Schwimmart beherrscht. Hierfür ist weiteres Training und Lernen erforderlich, möglichst ohne lange zeitliche Pausen!
+Erwarten Sie bitte nicht, dass Ihr Kind nach Abschluss des Kurses ein Dauerschwimmer ist und alle Feinheiten der gelernten Schwimmart beherrscht. Hierfür ist weiteres Training und Lernen erforderlich, möglichst ohne lange zeitliche Pausen!
 
 ### 9. Und nach dem Intensivschwimmkurs?
 

@@ -22,7 +22,7 @@ export const NAVITEMS: NavItems = [
       { title: "Ansprechpartner", href: "/ueber-uns/ansprechpartner/" },
       {
         title: "Trainer und Betreuer",
-        href: "/ueber-uns/trainer-und-betreuer",
+        href: "/ueber-uns/trainer-und-betreuer/",
       },
       { title: "Mitgliedschaft", href: "/ueber-uns/mitgliedschaft/" },
       { title: "Vereinsmeister", href: "/ueber-uns/vereinsmeister/" },
@@ -41,7 +41,7 @@ export const NAVITEMS: NavItems = [
       { title: "Anfängerschwimmen", href: "/breitensport/anfaengerschwimmen/" },
       {
         title: "Intensivschwimmkurs",
-        href: "/breitensport/intensivschwimmkurs",
+        href: "/breitensport/intensivschwimmkurs/",
       },
       { title: "Teenygruppe", href: "/breitensport/teenygruppe/" },
       { title: "Aquafitness", href: "/breitensport/aquafitness/" },
