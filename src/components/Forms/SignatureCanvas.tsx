@@ -203,7 +203,10 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       toDataURL() {
         const w = EXPORT_WIDTH
         const h = EXPORT_HEIGHT
-        const scale = w / 600
+        // Match export stroke proportions to what the user saw while drawing
+        const drawWidth = canvasRef.current?.getBoundingClientRect().width || REFERENCE_WIDTH
+        const drawScale = Math.max(1, drawWidth / REFERENCE_WIDTH)
+        const scale = drawScale * (w / drawWidth)
         const offscreen = document.createElement("canvas")
         offscreen.width = w
         offscreen.height = h
