@@ -1,13 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro"
-import type { FileTypeIcon } from "../types"
-import downloadsJson from "../data/footer-downloads.json"
 import Heading1 from "../components/Base/heading1.astro"
-const downloadItems = downloadsJson.downloads as {
-  filename: string
-  filetype: FileTypeIcon
-  label: string
-}[]
 ---
 
 <Layout title="404" breadcrumb={[{ title: "404" }]}>

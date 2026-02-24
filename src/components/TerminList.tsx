@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import TerminCard from "./TerminCard"
 import termineJson from "../data/homepage-termine.json"
 const termine: Termin[] = termineJson.termine.map((item) => {
@@ -9,7 +9,7 @@ import {
   compareAsc,
   addMonths,
   startOfToday,
-  endOfToday,
+
   isWithinInterval,
 } from "date-fns"
 import { v4 as uuidv4 } from "uuid"
