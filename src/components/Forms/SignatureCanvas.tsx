@@ -178,7 +178,13 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       redraw()
       const observer = new ResizeObserver(() => redraw())
       observer.observe(canvas)
-      return () => observer.disconnect()
+      // Prevent iOS magnifying loupe by blocking default touchstart behavior
+      const preventDefaultTouch = (e: Event) => { e.preventDefault() }
+      canvas.addEventListener("touchstart", preventDefaultTouch, { passive: false })
+      return () => {
+        observer.disconnect()
+        canvas.removeEventListener("touchstart", preventDefaultTouch)
+      }
     }, [setupCanvas, redraw])
 
     useImperativeHandle(ref, () => ({
