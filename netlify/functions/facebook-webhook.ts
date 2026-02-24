@@ -1,6 +1,4 @@
-import type { Handler, HandlerEvent } from "@netlify/functions";
-
-const handler: Handler = async (event: HandlerEvent) => {
+const handler = async (event: { httpMethod: string; queryStringParameters: Record<string, string> | null; body: string | null }) => {
   if (event.httpMethod === "GET") {
     console.log("Facebook challenge request");
     const challenge = event.queryStringParameters?.["hub.challenge"];
