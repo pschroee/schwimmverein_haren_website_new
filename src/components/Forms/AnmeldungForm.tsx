@@ -587,7 +587,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             <strong>SEPA-Lastschrift-Mandat</strong>
             <br />
             Ich ermächtige den Schwimmverein Haren e. V., Zahlungen von meinem
-            Konto mittles Lastschrift einzuziehen. Zugleich weise ich mein
+            Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein
             Kreditinstitut an, die vom Schwimmverein Haren e.V. auf mein Konto
             gezogenen Lastschriften einzulösen. <br />
           </p>

@@ -20,8 +20,8 @@ Wir starten ab Fr. dem 01.12.2023!
 
 **Wasserzeiten:**
 
-* **mittwochs 18:30 - 19:30Uhr (Ausdauer)**
-* **freitags 18:30 - 19:30Uhr (Technik / Koordination)**
+* **mittwochs 18:30 - 19:30 Uhr (Ausdauer)**
+* **freitags 18:30 - 19:30 Uhr (Technik / Koordination)**
 
 Bei Fragen darfst Du mich gerne anschreiben: thomas@sibum.eu
 

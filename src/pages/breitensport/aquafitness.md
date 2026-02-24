@@ -15,7 +15,7 @@ kein Training in den Schulferien<br>
 
 ![Personen im Tiefwasser (Aquafitness)](/images/uploads/breitensport/aquafitness.jpg)
 
-Bei fetziger Musik kräftigen wir nahezu alle großen Muskelgruppen und trainieren Ausdauer und Koordination; Herz- Kreislaufsystem und Fettverbrennung werden in Schwung gebracht.......und das alles bei einer im Tiefwasser besonders geringen Belastung für Wirbelsäule und Gelenke!
+Bei fetziger Musik kräftigen wir nahezu alle großen Muskelgruppen und trainieren Ausdauer und Koordination; Herz- Kreislaufsystem und Fettverbrennung werden in Schwung gebracht... und das alles bei einer im Tiefwasser besonders geringen Belastung für Wirbelsäule und Gelenke!
 
 Auch der Spaßfaktor bei der Bewegung in der großen altersgemischten Gruppe kommt nicht zu kurz; und nach getaner Arbeit schlafen wir-ohne Angst vor einem Muskelkater- wie ein Bär.
 
