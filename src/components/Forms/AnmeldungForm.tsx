@@ -432,7 +432,8 @@ function AnmeldungForm({}: Props): React.JSX.Element {
             )
           })}
         {fields.length <= 6 && (
-          <div className="flex justify-center">
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-sm text-gray-500 text-center">Für einen Familienbeitritt können hier weitere Familienmitglieder hinzugefügt werden.</p>
             <button
               type="button"
               onMouseDown={(e) => { e.preventDefault(); append({first_name: "", last_name: "", gender: "" as "m"|"w"|"d", birthday: ""}, { shouldFocus: false }) }}
