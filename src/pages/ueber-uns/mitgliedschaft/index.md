@@ -9,7 +9,7 @@ breadcrumb:
 
 ## Mitglied werden
 
-Werden Sie Mitglied im Schwimmverein Haren e.V. und seien Sie willkommen in einem der größten Schwimmvereine des Emslandes. Sie müssen dazu nur die [Online Anmeldung](/ueber-uns/mitgliedschaft/online-anmeldung) ausfüllen.
+Werden Sie Mitglied im Schwimmverein Haren e.V. und seien Sie willkommen in einem der größten Schwimmvereine des Emslandes. Sie müssen dazu nur die [Online Anmeldung](/ueber-uns/mitgliedschaft/anmeldung) ausfüllen.
 
 Bitte bedenken Sie, dass es in den verschiedenen Gruppen Wartelisten gibt.
 
