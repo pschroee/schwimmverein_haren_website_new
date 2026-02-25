@@ -124,7 +124,7 @@ function AnmeldungForm({}: Props): React.JSX.Element {
         }
         return
       }
-      window.location.href = "/ueber-uns/mitgliedschaft/online-anmeldung/erfolgreich/"
+      window.location.href = "/ueber-uns/mitgliedschaft/anmeldung/erfolgreich/"
     } catch(e: unknown) {
       if (e instanceof Error) {
         setError("root", {message: e.message})
