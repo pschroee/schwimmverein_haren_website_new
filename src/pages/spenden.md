@@ -2,8 +2,9 @@
 title: Spenden
 layout: ../layouts/MarkdownLayout.astro
 breadcrumb:
-  - title: Spenden
+    - title: Spenden
 ---
+
 ## Unterstützen Sie unseren Verein
 
 Werden Sie Mitglied oder helfen Sie mit einer Geldspende.
@@ -20,12 +21,3 @@ BIC: NOLADE21EMS<br>
 
 Ihre Anschrift sowie Verwendungszweck "Spende" bitte nicht vergessen!
 Eine Spendenbescheinigung erhalten Sie unaufgefordert nach Eingang ihrer Spende.
-
-## Wenn Sie dem Verein beitreten möchten:
-
-Verwenden Sie bitte das vorbereitete Anmeldeformular für die Mitgliedschaft. Drucken Sie das Formular aus und senden Sie es möglichst in Druckschrift ausgefüllt, per Post an:
-
-Schwimmverein Haren e.V<br>
-z.H. Friedhelm Schröer<br>
-Pfarrer-Niemann-Str. 5<br>
-49733 Haren (Ems)<br>
