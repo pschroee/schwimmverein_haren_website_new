@@ -37,7 +37,9 @@ const { title, breadcrumb, showBanner = false } = Astro.props
             quality={80}
             loading="eager"
           />
-          <div class="absolute inset-x-0 bottom-10 px-4 py-4 text-center sm:bottom-12">
+          <div
+            class="absolute inset-0 flex items-center justify-center px-4 py-4 text-center sm:inset-x-0 sm:top-auto sm:bottom-12 sm:block"
+          >
             <span
               class="banner-title font-poppins text-3xl font-semibold tracking-tight sm:text-5xl"
             >
