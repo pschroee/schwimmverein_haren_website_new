@@ -4,7 +4,8 @@ import Footer from "../components/Footer.astro"
 import BaseHead from "../components/Head/BaseHead.astro"
 import type { IBreadcrumbSingle } from "../components/Breadcrumb.astro"
 import Scripts from "../components/Scripts.astro"
-import bannerImg from "../assets/banner.jpeg"
+import { Image } from "astro:assets"
+import bannerImg from "../assets/banner-unsplash.jpg"
 
 export interface Props {
   title: string
@@ -26,10 +27,14 @@ const { title, breadcrumb, showBanner = false } = Astro.props
     />
     {
       showBanner && (
-        <img
-          src={bannerImg.src}
-          alt="Banner"
-          class="object-cover h-32 sm:h-40 md:h-52 lg:h-60"
+        <Image
+          src={bannerImg}
+          alt="Schwimmerinnen und Schwimmer beim Training im Becken"
+          class="h-60 w-full object-cover object-center"
+          widths={[640, 960, 1280, 1920, 2400]}
+          sizes="100vw"
+          quality={80}
+          loading="eager"
         />
       )
     }
