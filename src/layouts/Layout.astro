@@ -27,15 +27,24 @@ const { title, breadcrumb, showBanner = false } = Astro.props
     />
     {
       showBanner && (
-        <Image
-          src={bannerImg}
-          alt="Schwimmerinnen und Schwimmer beim Training im Becken"
-          class="h-60 w-full object-cover object-center"
-          widths={[640, 960, 1280, 1920, 2400]}
-          sizes="100vw"
-          quality={80}
-          loading="eager"
-        />
+        <div class="relative h-60 overflow-hidden">
+          <Image
+            src={bannerImg}
+            alt="Schwimmerinnen und Schwimmer beim Training im Becken"
+            class="h-full w-full object-cover object-center"
+            widths={[640, 960, 1280, 1920, 2400]}
+            sizes="100vw"
+            quality={80}
+            loading="eager"
+          />
+          <div class="absolute inset-x-0 bottom-10 px-4 py-4 text-center sm:bottom-12">
+            <span
+              class="banner-title font-poppins text-3xl font-semibold tracking-tight sm:text-5xl"
+            >
+              Schwimmverein Haren e.V.
+            </span>
+          </div>
+        </div>
       )
     }
     <div id="wrapper">
@@ -54,6 +63,12 @@ const { title, breadcrumb, showBanner = false } = Astro.props
       #wrapper {
         display: grid;
         grid-template-columns: 1fr minmax(auto, 1024px) 1fr;
+      }
+      .banner-title {
+        color: white;
+        text-shadow:
+          0 2px 14px rgba(15, 43, 91, 0.9),
+          0 1px 3px rgba(15, 23, 42, 0.9);
       }
     </style>
     <style is:global>
