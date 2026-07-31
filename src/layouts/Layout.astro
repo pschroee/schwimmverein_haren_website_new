@@ -30,15 +30,15 @@ const { title, breadcrumb, showBanner = false } = Astro.props
         <div class="relative h-60 overflow-hidden">
           <Image
             src={bannerImg}
-            alt="Schwimmerinnen und Schwimmer beim Training im Becken"
-            class="h-full w-full object-cover object-center"
+            alt="Schwimmer beim Schmetterlingsschwimmen im Becken"
+            class="h-full w-full object-cover object-[center_53%]"
             widths={[640, 960, 1280, 1920, 2400]}
             sizes="100vw"
             quality={80}
             loading="eager"
           />
           <div
-            class="absolute inset-0 flex items-center justify-center px-4 py-4 text-center sm:inset-x-0 sm:top-auto sm:bottom-12 sm:block"
+            class="absolute inset-x-0 bottom-4 flex justify-center px-4 py-4 text-center sm:inset-y-0 sm:items-center"
           >
             <span
               class="banner-title font-poppins text-3xl font-semibold tracking-tight sm:text-5xl"
