@@ -1,0 +1,45 @@
+{
+  "label": "Mitglied in unseren Schwimmverbänden",
+  "partners": [
+    {
+      "active": true,
+      "compact": false,
+      "raise": false,
+      "title": "Kreisschwimmverband Emsland",
+      "image": "/images/partners/ksv-emsland.png",
+      "href": "https://kreisschwimmverband-emsland.de/"
+    },
+    {
+      "active": true,
+      "compact": false,
+      "raise": true,
+      "title": "Bezirksschwimmverband Weser-Ems",
+      "image": "/images/partners/bsv-weser-ems.png",
+      "href": "https://www.bsv-weser-ems.de/"
+    },
+    {
+      "active": true,
+      "compact": false,
+      "raise": false,
+      "title": "Landesschwimmverband Niedersachsen",
+      "image": "/images/partners/lsn-niedersachsen.png",
+      "href": "https://lsn-info.de/"
+    },
+    {
+      "active": true,
+      "compact": true,
+      "raise": false,
+      "title": "Norddeutscher Schwimmverband",
+      "image": "/images/partners/nsv.png",
+      "href": "https://www.norddeutscherschwimmverband.de/"
+    },
+    {
+      "active": true,
+      "compact": true,
+      "raise": false,
+      "title": "Deutscher Schwimm-Verband",
+      "image": "/images/partners/dsv.png",
+      "href": "https://www.dsv.de/"
+    }
+  ]
+}

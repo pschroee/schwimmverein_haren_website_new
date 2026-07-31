@@ -1,9 +1,48 @@
 ---
 import { SOCIALLINKS, FOOTERITEMS } from "../config"
+import partnerJson from "../data/footer-partner.json"
 const now = new Date()
+const partner = partnerJson
+const activePartners = partner.partners.filter((item) => item.active)
 ---
 
 <footer id="footer" class="px-4 py-8 mt-auto bg-gray-100 md:px-6 xl:px-0">
+  {
+    activePartners.length > 0 && (
+      <div class="mx-auto mb-7 max-w-screen-lg">
+        <p class="mb-4 text-center text-xs font-medium uppercase tracking-wide text-gray-500">
+          {partner.label}
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-4 sm:gap-x-6">
+          {activePartners.map((item) => (
+            <a
+              href={item.href}
+              rel="noreferrer noopener"
+              target="_blank"
+              title={item.title}
+              aria-label={`${item.title} (öffnet in einem neuen Tab)`}
+              class="group flex h-12 w-24 items-center justify-center focus:outline-none focus-visible:underline sm:h-14 sm:w-28"
+            >
+              <img
+                src={item.image}
+                alt={`${item.title} Logo`}
+                class={`object-contain transition-opacity group-hover:opacity-75 ${
+                  item.compact
+                    ? "max-h-10 max-w-20 sm:max-h-11 sm:max-w-24"
+                    : "max-h-full max-w-full"
+                }`}
+                style={
+                  item.raise
+                    ? "transform: translateY(-16.67%)"
+                    : undefined
+                }
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
   <div class="max-w-screen-xl mx-auto flex justify-center gap-8 flex-wrap">
     {
       FOOTERITEMS.map((item) => (

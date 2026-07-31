@@ -21,14 +21,6 @@ export type SingelAnkuendigung = {
   externalLink?: boolean
 }
 
-export type SidebarItem = {
-  title: string
-  active: boolean
-  image: string
-  href: string
-  external: boolean
-}
-
 export type AccordionItem = {
   title: string
   text: string

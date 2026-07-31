@@ -2,16 +2,12 @@ import type {
   NavItems,
   SocialLinks,
   SingelAnkuendigung,
-  SidebarItem,
 } from "./types"
-import homepageSidebarJson from "./data/homepage-sidebar.json"
 import homepageAnkuendigungenJson from "./data/homepage-ankuendigungen.json"
 import homepageShopJson from "./data/homepage-shop.json"
 
 export const ankuendigungen: SingelAnkuendigung[] =
   homepageAnkuendigungenJson.ankuendigungen.filter((item) => item.active)
-
-export const sidebarItems: SidebarItem[] = homepageSidebarJson.sidebar
 
 export const SHOP_URL = homepageShopJson.buttonLink
 
