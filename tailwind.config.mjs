@@ -1,5 +1,8 @@
+import flowbitePlugin from "flowbite/plugin"
+import flowbiteTypography from "flowbite-typography"
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     "./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",
     "./node_modules/flowbite/**/*.js",
@@ -11,5 +14,5 @@ module.exports = {
       },
     },
   },
-  plugins: [require("flowbite/plugin"), require("flowbite-typography")],
+  plugins: [flowbitePlugin, flowbiteTypography],
 }

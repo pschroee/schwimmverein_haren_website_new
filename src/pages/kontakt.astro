@@ -127,11 +127,12 @@ import Layout from "../layouts/Layout.astro"
   const url = new URL(window.location.href)
   if (url.searchParams.has("formSuccess")) {
     const formSuccess = document.getElementById("form-success")
-    formSuccess.classList.remove("hidden")
-    setTimeout(() => {
-      const dismiss = new Dismiss(formSuccess)
-      dismiss.hide()
-      window.history.pushState({}, document.title, url.pathname)
-    }, 2000)
+    if (formSuccess) {
+      formSuccess.classList.remove("hidden")
+      setTimeout(() => {
+        formSuccess.classList.add("hidden")
+        window.history.replaceState({}, document.title, url.pathname)
+      }, 2000)
+    }
   }
 </script>

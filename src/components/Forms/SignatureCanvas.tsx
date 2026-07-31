@@ -246,7 +246,6 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       isDrawingRef.current = true
       smoothPressureRef.current = 0.5
       document.body.style.userSelect = "none"
-      document.body.style.webkitUserSelect = "none"
       const point = getPoint(e)
       currentStrokeRef.current = [point]
       canvasRef.current?.setPointerCapture(e.pointerId)
@@ -297,7 +296,6 @@ const SignatureCanvas = forwardRef<SignatureCanvasHandle, Props>(
       if (!isDrawingRef.current) return
       isDrawingRef.current = false
       document.body.style.userSelect = ""
-      document.body.style.webkitUserSelect = ""
       if (currentStrokeRef.current.length > 0) {
         // Draw dot for single-click points
         if (currentStrokeRef.current.length === 1) {
