@@ -12,18 +12,40 @@ const { title, body, href, externalLink } = Astro.props as Props
 {
   href ? (
     <a
-      class="flex flex-col md:flex-row items-start md:items-center p-4 w-full max-w-screen-lg text-gray-800 bg-blue-200 hover:bg-blue-100 active:bg-blue-100 rounded-lg shadow"
+      class="group block w-full max-w-screen-lg rounded-lg border border-gray-200 border-l-4 border-l-blue-700 bg-white px-5 py-4 text-gray-800 shadow-sm transition-colors hover:border-gray-300 hover:border-l-blue-800 hover:bg-blue-50/50"
       href={href}
-      rel={externalLink ? "noopener nofollow" : ""}
+      rel={externalLink ? "noreferrer noopener" : ""}
       target={externalLink ? "_blank" : "_self"}
     >
-      <div class="md:text-sm text-lg font-bold">{title}</div>
-      <div class="md:ml-3 text-sm font-normal mt-1 md:mt-0">{body}</div>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-lg font-bold text-gray-900">{title}</div>
+          <div class="mt-1 text-sm font-normal leading-relaxed text-gray-600">
+            {body}
+          </div>
+        </div>
+        <svg
+          class="mt-1 h-5 w-5 shrink-0 text-blue-700 transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </div>
     </a>
   ) : (
-    <div class="flex flex-col md:flex-row items-start md:items-center p-4 w-full max-w-screen-lg text-gray-800 bg-blue-200 rounded-lg shadow">
-      <div class="md:text-sm font-bold text-lg">{title}</div>
-      <div class="md:ml-3 text-sm font-normal mt-1 md:mt-0">{body}</div>
+    <div class="block w-full max-w-screen-lg rounded-lg border border-gray-200 border-l-4 border-l-blue-700 bg-white px-5 py-4 text-gray-800 shadow-sm">
+      <div class="text-lg font-bold text-gray-900">{title}</div>
+      <div class="mt-1 text-sm font-normal leading-relaxed text-gray-600">
+        {body}
+      </div>
     </div>
   )
 }

@@ -6,11 +6,14 @@ import type {
 } from "./types"
 import homepageSidebarJson from "./data/homepage-sidebar.json"
 import homepageAnkuendigungenJson from "./data/homepage-ankuendigungen.json"
+import homepageShopJson from "./data/homepage-shop.json"
 
 export const ankuendigungen: SingelAnkuendigung[] =
   homepageAnkuendigungenJson.ankuendigungen.filter((item) => item.active)
 
 export const sidebarItems: SidebarItem[] = homepageSidebarJson.sidebar
+
+export const SHOP_URL = homepageShopJson.buttonLink
 
 export const NAVITEMS: NavItems = [
   { title: "Home", href: "/" },
@@ -62,6 +65,12 @@ export const NAVITEMS: NavItems = [
       { title: "Trainingstermine", href: "/wettkampfsport/trainingstermine/" },
     ],
   },
+  {
+    title: "Vereinsshop",
+    href: SHOP_URL,
+    external: true,
+    featured: true,
+  },
 ]
 
 export const FOOTERITEMS: NavItems = [
@@ -88,6 +97,11 @@ export const FOOTERITEMS: NavItems = [
   {
     title: "Downloads",
     href: "/downloads/",
+  },
+  {
+    title: "Vereinsshop",
+    href: SHOP_URL,
+    external: true,
   },
   {
     title: "Fotos",

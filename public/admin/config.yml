@@ -142,6 +142,20 @@ collections:
               default: false,
               required: true,
             }
+      - name: "shop"
+        label: "Vereinsshop"
+        file: "src/data/homepage-shop.json"
+        fields:
+          - {
+              label: "Aktiv",
+              name: "active",
+              widget: "boolean",
+              default: true,
+            }
+          - { label: "Titel", name: "title", widget: "string" }
+          - { label: "Text", name: "text", widget: "text" }
+          - { label: "Button-Text", name: "buttonText", widget: "string" }
+          - { label: "Shop-Link", name: "buttonLink", widget: "string" }
       - name: "allgemeineInfos"
         label: "Allgemeine Informationen"
         file: "src/data/homepage-allgemeineInfos.json"

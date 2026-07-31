@@ -40,7 +40,6 @@
     "@types/react-input-mask": "^3.0.6",
     "@types/react-signature-canvas": "^1.0.6",
     "@types/uuid": "^9.0.7",
-    "baseline-browser-mapping": "^2.10.0",
     "flowbite-typography": "^1.0.3",
     "netlify-cli": "^23.15.1"
   }

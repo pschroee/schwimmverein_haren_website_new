@@ -2,6 +2,7 @@ export type NavItem = {
   title: string
   href: string
   external?: boolean
+  featured?: boolean
   subnav?: NavItem[]
 }
 

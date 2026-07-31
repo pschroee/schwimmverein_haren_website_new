@@ -14,7 +14,7 @@ const navItems24h = Object.values(
 ) as any[]
 
 let navItems: NavItem[] = [
-  ...NAVITEMS,
+  ...NAVITEMS.filter((item) => !item.featured),
   {
     title: "24h Schwimmen",
     href: "/24h-schwimmen/",
@@ -29,6 +29,7 @@ let navItems: NavItem[] = [
       })
       .reverse(),
   },
+  ...NAVITEMS.filter((item) => item.featured),
 ]
 
 export interface Props {
@@ -81,7 +82,7 @@ function checkSubNavActive(item: any) {
       <button
         data-collapse-toggle="navbar-default"
         type="button"
-        class="inline-flex items-center p-2 ml-3 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
+        class="inline-flex items-center p-2 ml-3 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
         aria-controls="navbar-default"
         aria-expanded="false"
       >
@@ -98,9 +99,9 @@ function checkSubNavActive(item: any) {
             clip-rule="evenodd"></path>
         </svg>
       </button>
-      <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+      <div class="hidden w-full lg:block lg:w-auto" id="navbar-default">
         <ul
-          class="flex flex-col mt-4 border border-gray-100 rounded-lg -px-2 bg-gray-50 md:flex-row md:space-x-4 lg:space-x-8 md:mt-0 md:text-sm md:font-medium md:border-0 md:bg-white"
+          class="flex flex-col mt-4 border border-gray-100 rounded-lg -px-2 bg-gray-50 lg:flex-row lg:items-center lg:gap-5 lg:mt-0 lg:text-sm lg:font-medium lg:border-0 lg:bg-white"
         >
           {
             navItems.map((item) => {
@@ -109,16 +110,36 @@ function checkSubNavActive(item: any) {
                   <li>
                     <a
                       href={item.href}
-                      class={`block py-2 pr-4 pl-3 rounded font-medium border-b border-gray-100 md:border-0 ${
-                        pathname == item.href
-                          ? "text-white bg-blue-700 md:bg-transparent md:text-blue-700 md:p-0"
-                          : "text-gray-700 hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0"
+                      class={`block py-2 pr-4 pl-3 rounded font-medium border-b border-gray-100 lg:border-0 ${
+                        item.featured
+                          ? "m-2 border-0 bg-blue-700 text-white hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 lg:m-0 lg:px-3 lg:py-2"
+                          : pathname == item.href
+                          ? "text-white bg-blue-700 lg:bg-transparent lg:text-blue-700 lg:p-0"
+                          : "text-gray-700 hover:bg-gray-100 lg:hover:bg-transparent lg:border-0 lg:hover:text-blue-700 lg:p-0"
                       }`}
                       rel={item?.external ? "noreferrer noopener" : ""}
                       target={item?.external ? "_blank" : "_self"}
-                      aria-current="page"
+                      aria-current={pathname == item.href ? "page" : undefined}
                     >
-                      {item.title}
+                      <span class="inline-flex items-center gap-1.5">
+                        {item.title}
+                        {item.featured && (
+                          <svg
+                            class="h-4 w-4"
+                            aria-hidden="true"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M13.5 6H19.5V12M19 6.5L11 14.5M19 14V18.5A1.5 1.5 0 0117.5 20H5.5A1.5 1.5 0 014 18.5V6.5A1.5 1.5 0 015.5 5H10"
+                            />
+                          </svg>
+                        )}
+                      </span>
                     </a>
                   </li>
                 )
@@ -129,10 +150,10 @@ function checkSubNavActive(item: any) {
                     <button
                       id={`dropdownNavbarButton-${id}`}
                       data-dropdown-toggle={`dropdownNavbar-${id}`}
-                      class={`flex items-center justify-between w-full py-2 pl-3 pr-4 font-medium rounded border-b border-gray-100  md:border-0  md:p-0 md:w-auto ${
+                      class={`flex items-center justify-between w-full py-2 pl-3 pr-4 font-medium rounded border-b border-gray-100 lg:border-0 lg:p-0 lg:w-auto ${
                         checkSubNavActive(item)
-                          ? "text-white bg-blue-700 md:bg-transparent md:text-blue-700"
-                          : "hover:bg-gray-50 md:hover:text-blue-700 text-gray-700 md:hover:bg-transparent"
+                          ? "text-white bg-blue-700 lg:bg-transparent lg:text-blue-700"
+                          : "hover:bg-gray-50 lg:hover:text-blue-700 text-gray-700 lg:hover:bg-transparent"
                       }`}
                     >
                       {item.title}
@@ -155,7 +176,7 @@ function checkSubNavActive(item: any) {
                       class="z-10 hidden bg-white divide-y divide-gray-100 rounded shadow"
                     >
                       <ul
-                        class="py-1 text-sm text-gray-700 overflow-scroll md:overflow-visible max-h-80 md:max-h-full"
+                        class="py-1 text-sm text-gray-700 overflow-scroll lg:overflow-visible max-h-80 lg:max-h-full"
                         aria-labelledby={`dropdownNavbarButton-${id}`}
                       >
                         {item.subnav.map((subitem) => (
