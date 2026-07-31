@@ -1,4 +1,11 @@
 {
+  "venue": {
+    "active": true,
+    "label": "Unser Trainingsbad",
+    "title": "Harske Badehuus",
+    "image": "/images/partners/harske-badehuus.png",
+    "href": "https://hallenbad-haren.de/"
+  },
   "label": "Mitglied in unseren Schwimmverbänden",
   "partners": [
     {

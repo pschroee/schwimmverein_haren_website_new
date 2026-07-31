@@ -40,12 +40,38 @@ collections:
         editor:
           preview: false
         fields:
+          - label: "Trainingsbad"
+            name: "venue"
+            widget: "object"
+            fields:
+              - {
+                  label: "Aktiv",
+                  name: "active",
+                  widget: "boolean",
+                  default: true,
+                }
+              - { label: "Überschrift", name: "label", widget: "string" }
+              - { label: "Name", name: "title", widget: "string" }
+              - label: "Logo"
+                name: "image"
+                widget: "image"
+                media_folder: "/public/images/partners"
+                public_folder: "/images/partners"
+                media_library:
+                  config:
+                    multiple: false
+              - { label: "Link", name: "href", widget: "string" }
           - { label: "Überschrift", name: "label", widget: "string" }
           - label: "Schwimmverbände"
             name: "partners"
             widget: "list"
             fields:
-              - { label: "Aktiv", name: "active", widget: "boolean", default: true }
+              - {
+                  label: "Aktiv",
+                  name: "active",
+                  widget: "boolean",
+                  default: true,
+                }
               - {
                   label: "Kleiner darstellen",
                   name: "compact",
@@ -148,12 +174,7 @@ collections:
         label: "Vereinsshop"
         file: "src/data/homepage-shop.json"
         fields:
-          - {
-              label: "Aktiv",
-              name: "active",
-              widget: "boolean",
-              default: true,
-            }
+          - { label: "Aktiv", name: "active", widget: "boolean", default: true }
           - { label: "Titel", name: "title", widget: "string" }
           - { label: "Text", name: "text", widget: "text" }
           - { label: "Button-Text", name: "buttonText", widget: "string" }
