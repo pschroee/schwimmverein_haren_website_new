@@ -38,12 +38,14 @@ const { title, breadcrumb, showBanner = false } = Astro.props
             loading="eager"
           />
           <div
-            class="absolute inset-x-0 bottom-4 flex justify-center px-4 py-4 text-center sm:inset-y-0 sm:items-center"
+            class="absolute inset-x-0 bottom-0 flex justify-center px-4 py-2 text-center sm:inset-y-0 sm:items-center sm:py-4"
           >
             <span
-              class="banner-title font-poppins text-3xl font-semibold tracking-tight sm:text-5xl"
+              class="banner-title font-poppins text-3xl font-semibold leading-tight tracking-tight sm:text-5xl"
             >
-              Schwimmverein Haren e.V.
+              <span class="block sm:inline">Schwimmverein</span>
+              {" "}
+              <span class="block sm:inline">Haren e.V.</span>
             </span>
           </div>
         </div>
