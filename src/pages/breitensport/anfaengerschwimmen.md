@@ -34,9 +34,7 @@ Auch für die Kinder der Nachmittagsgruppen besteht die Möglichkeit, an kindger
 
 Alle Gruppen finden im Harske Badehuus statt und werden von qualifizierten und erfahrenen Betreuerinnen und Betreuern begleitet.
 
-Voraussetzung für die Teilnahme ist eine Mitgliedschaft im SV Haren. Zusätzlich fällt pro
-
-Trainingseinheit ein ermäßigter Eintritt in Höhe von 2 € an.
+Voraussetzung für die Teilnahme ist eine Mitgliedschaft im SV Haren. Zusätzlich fällt pro Trainingseinheit ein ermäßigter Eintritt in Höhe von 2 € an.
 
 **Schwimmzeiten**
 
