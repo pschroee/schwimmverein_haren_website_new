@@ -6,18 +6,46 @@ breadcrumb:
     href: /breitensport/
   - title: Anfängerschwimmen
 ---
-Anmeldungen für das Anfängerschwimmen und Wassergewöhnung bei Claudia Gerdelmann per Mail an koordination-wassergewoehnung@schwimmverein-haren.de oder per Telefon 05932/903930.
+**Schwimmen lernen für Kinder ab fünf Jahren**
 
-Unsere „Montagsgruppe" besteht aus 6 Einzelgruppen, in denen die Kinder von - Wassergewöhnung über - Anfängerschwimmen mit Seepferdchenabzeichen nach - Sicheres Schwimmen mit Seepferdchenabzeichen und - Schwimmen mit Bronzeabzeichen , - Schwimmen mit Silberabzeichen , -Schwimmen mit Silber- oder Goldabzeichen auf die jeweiligen Bahnen eingeteilt werden.
+Der SV Haren bietet Kindern ab fünf Jahren die Möglichkeit, spielerisch schwimmen zu lernen und die verschiedenen Schwimmabzeichen zu erwerben. Die Ausbildung reicht von der Wassergewöhnung über das Seepferdchen bis hin zu den Schwimmabzeichen Bronze, Silber und Gold.
 
-Neben Üben für die nächstanstehenden Schwimmabzeichen werden die Kinder besonders auf Schwimmstil und Ausdauer trainiert. Es entwickelt sich immer ein Schwimmer zum Talent, welches zur Abendschwimmgruppe überwechseln kann, in einer Mannschaft trainiert für Wettkämpfe, an denen die Person teilnimmt, da es sich um einen eingetragenen Verein handelt.
+**Wassergewöhnung und Seepferdchen**
 
-![Kinder im Nichtschwimmerbecken mit Poolnudel](/images/uploads/breitensport/kinder1_650x302-equal.jpg)
+In unseren Gruppen zur Wassergewöhnung werden die Kinder behutsam und spielerisch an das Element Wasser herangeführt. Drei bis vier Betreuerinnen und Betreuer begleiten die Kinder dabei, sich im Wasser wohlzufühlen und erste Schwimmtechniken zu erlernen. Altersgerechte Übungen sowie Hilfsmittel wie Schwimmbretter und Poolnudeln unterstützen den Lernprozess.
 
-Bei uns in der Montagsgruppe , so auch in der Samstagsgruppe, mit denen wir immer in Kontakt sind, stehen auch Spiele und spielerische Übungen oft im Vordergrund. Betreut werden die einzelnen Bahnen von den Betreuern wie folgt:
+Am Ende dieser Ausbildungsstufe können die Kinder das Seepferdchen erwerben. Für den Wechsel in die Bronzebahn sollten sie bereits mindestens zwei Bahnen selbstständig schwimmen können. Außerdem müssen sie vom Beckenrand springen und einen Gegenstand aus geringer Wassertiefe heraufholen können.
 
-Abmeldungen wegen Krankheitsfall oder andere Hinderungen werden von den Leiterinnen der Nachmittagsgruppen entgegengenommen, so dass die Betreuung der Bahnen umgeplant werden kann.
+**Schwimmabzeichen Bronze, Silber und Gold**
 
-![Kinder im Nichtschwimmerbecken mit Schwimmbrettern](/images/uploads/breitensport/kinder2_650x325-equal.jpg)
+Auf der Bronzebahn stehen die Verfeinerung der Schwimmtechnik und das ausdauernde Schwimmen im Mittelpunkt. Hinzu kommen der Kopfsprung und das Tieftauchen auf zwei Meter.
 
-In der Wassergewöhnung stehen generell 3 Betreuer zur Hilfe, die die „ Kleinen" durch immer wiederholenden Übungen und lustigen Spielen und Toben an das „Nass" Gewöhnen. Bei schon sicheren Kindern probiert eine Betreuerin auch das tiefe Wasser regelmäßig aus, so dass diese Kinder ohne Angst an das „Seepferdchen" herangeführt werden können. Innerhalb der Saison finden auch Feste, wie das Frühlingsschwimmfest, die Nikolausfeier oder ein Spielnachmittag mit all den Wasserutensilien, besonders einer langen blauen Matte quer durch das Wasser gezogen, statt. Am Ende der Saison, Mitte Mai schließen wir mit einem bunten Spielnachmittag auf dem Ansgarieschulgelände ab, an dem lustige Spiele mit Ball, Schnur, Schwungtuch, Schminken, Sandspiele, Geschicklichkeitsspiele geboten werden, Eis gegessen wird und Würstchen und Getränke verteilt werden.
+Anschließend wechseln die Kinder auf die Silberbahn. Dort werden die Schwimmfähigkeiten weiter ausgebaut. Zusätzlich kommen das Streckentauchen und der Sprung aus drei Metern Höhe hinzu.
+
+Das Schwimmabzeichen Gold kann momentan nur samstags im Rahmen unseres Anfängerschwimmens abgelegt werden.
+
+**Vom Anfängerschwimmen zum Wettkampfsport**
+
+Zeigen Kinder besondere Freude am Schwimmen und möchten sich sportlich weiterentwickeln, stellen wir gerne den Kontakt zur 3. Mannschaft unseres Vereins her. Diese bildet den Einstieg in den Wettkampfsport.
+
+Auch für die Kinder der Nachmittagsgruppen besteht die Möglichkeit, an kindgerechten Wettkämpfen teilzunehmen und erste Wettkampferfahrungen zu sammeln.
+
+**Trainingsort und Voraussetzungen**
+
+Alle Gruppen finden im Harske Badehuus statt und werden von qualifizierten und erfahrenen Betreuerinnen und Betreuern begleitet.
+
+Voraussetzung für die Teilnahme ist eine Mitgliedschaft im SV Haren. Zusätzlich fällt pro
+
+Trainingseinheit ein ermäßigter Eintritt in Höhe von 2 € an.
+
+**Schwimmzeiten**
+
+• Montag: 14:30 Uhr bis 15:30 Uhr• Montag: 15:30 Uhr bis 16:30 Uhr
+
+• Samstag: 10:00 Uhr bis 11:00 Uhr
+
+**Anmeldung und Warteliste**
+
+Die Vergabe der Plätze erfolgt über die Warteliste des SV Haren. Interessierte Eltern können ihre Kinder per E-Mail bei Claudia Gerdelmann anmelden oder sich über freie Plätze informieren:
+
+koordination-wassergewoehnung@schwimmverein-haren.de
