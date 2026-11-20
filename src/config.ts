@@ -3,6 +3,7 @@ import type {
   SocialLinks,
   SingelAnkuendigung,
 } from "./types"
+import downloadsJson from "./data/footer-downloads.json"
 import homepageAnkuendigungenJson from "./data/homepage-ankuendigungen.json"
 import homepageShopJson from "./data/homepage-shop.json"
 
@@ -90,10 +91,15 @@ export const FOOTERITEMS: NavItems = [
     title: "Spenden",
     href: "/spenden/",
   },
-  {
-    title: "Downloads",
-    href: "/downloads/",
-  },
+  // Downloads nur anzeigen, wenn es auch Downloads gibt
+  ...(downloadsJson.downloads.length > 0
+    ? [
+        {
+          title: "Downloads",
+          href: "/downloads/",
+        },
+      ]
+    : []),
   {
     title: "Vereinsshop",
     href: SHOP_URL,
